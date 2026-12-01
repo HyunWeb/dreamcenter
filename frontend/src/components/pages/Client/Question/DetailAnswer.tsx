@@ -31,11 +31,15 @@ const ATitle = styled.div`
 
 const Amessage = styled.div`
   white-space: pre-line;
-  line-height: 1.5;
-  padding: 30px;
+  font-size: 17px;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  padding: 36px 30px;
   @media (max-width: 1024px) {
     font-size: 15px;
-    padding: 15px;
+    line-height: 1.7;
+    padding: 20px 15px;
   }
 `;
 type Props = {

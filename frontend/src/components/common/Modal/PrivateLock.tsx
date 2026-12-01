@@ -4,6 +4,7 @@ import { ControlModalStore, useAlertStore } from "@/store/userStore";
 import { PostMatchPassword } from "@/api/postApi";
 import { useNavigate } from "react-router-dom";
 import ModalButtonBox from "../ModalButtonBox";
+import LockIcon from "../LockIcon";
 
 const Div = styled.div`
   height: 100%;
@@ -11,33 +12,6 @@ const Div = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  .Lockicon {
-    position: relative;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background-color: rgba(73, 183, 54, 0.29);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    svg {
-      width: 30px;
-      height: 30px;
-    }
-
-    &::before {
-      content: "";
-      width: 48px;
-      height: 48px;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background-color: rgba(73, 183, 54, 0.29);
-      border-radius: 50%;
-    }
-  }
-
   h1 {
     font-size: 24px;
     font-weight: 700;
@@ -133,21 +107,7 @@ export default function PrivateLock() {
   };
   return (
     <Div>
-      <div className="Lockicon">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          fill="currentColor"
-          className="bi bi-lock"
-          viewBox="0 0 16 16"
-        >
-          <path
-            fillRule="evenodd"
-            d="M8 0a4 4 0 0 1 4 4v2.05a2.5 2.5 0 0 1 2 2.45v5a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 13.5v-5a2.5 2.5 0 0 1 2-2.45V4a4 4 0 0 1 4-4M4.5 7A1.5 1.5 0 0 0 3 8.5v5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 11.5 7zM8 1a3 3 0 0 0-3 3v2h6V4a3 3 0 0 0-3-3"
-          />
-        </svg>
-      </div>
+      <LockIcon />
       <h1>비공개 질문입니다.</h1>
       <p>
         질문 내용을 확인하려면 <span>비밀번호를 입력 해주세요.</span>

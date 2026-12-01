@@ -38,20 +38,39 @@ const Ul = styled.ul`
     border-bottom: 1px solid #dddddd;
   }
 
+  /* 항목 이름 | 내용 두 칸. 내용이 길어도 항목 이름 아래로 감겨 들어가지 않는다. */
+  .InfoRow {
+    display: flex;
+    align-items: baseline;
+  }
+
   strong {
     font-size: 20px;
     font-weight: 600;
     display: inline-block;
     padding: 20px 0;
     min-width: 240px;
+    flex-shrink: 0;
   }
 
   span {
+    flex: 1;
+    min-width: 0;
+    padding: 20px 0;
     font-size: 16px;
+    line-height: 1.7;
+    white-space: pre-line;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .PhotoRow {
+    padding-bottom: 20px;
   }
 
   img {
     width: 100%;
+    margin-top: 12px;
   }
   @media (max-width: 1024px) {
     padding: 20px 0;
@@ -163,13 +182,13 @@ export default function AdminReservationPage() {
               <Ul>
                 {labelArray.map(({ label, key }) => {
                   return (
-                    <li key={key}>
-                      <strong>{label}</strong>{" "}
+                    <li key={key} className="InfoRow">
+                      <strong>{label}</strong>
                       <span>{currentDetail?.[key] || "-"}</span>
                     </li>
                   );
                 })}
-                <li>
+                <li className="PhotoRow">
                   <strong>사진첨부</strong>
                   {JSON.parse(currentDetail.file).map((file: string) => {
                     return (
