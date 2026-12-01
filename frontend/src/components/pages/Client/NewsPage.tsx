@@ -57,18 +57,24 @@ export default function NewsPage() {
   const [newsList, setNewsList] = useState<NewsDataProps[]>([]);
   const { role } = useUserStore();
 
+  // 성공하면 true
   const fetchNews = async () => {
     const res = await getNews();
-    setNewsList(res.message.slice(0, 9));
+    setNewsList((res?.message ?? []).slice(0, 9));
+    return !res?.error;
   };
 
   useEffect(() => {
     fetchNews();
   }, []);
 
-  const handleSyncClick = () => {
-    fetchNews(); // 동일 함수 재사용
-    showAlert("블로그 동기화가 완료되었습니다.");
+  const handleSyncClick = async () => {
+    const ok = await fetchNews(); // 동일 함수 재사용
+    showAlert(
+      ok
+        ? "블로그 동기화가 완료되었습니다."
+        : "블로그 소식을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."
+    );
   };
 
   return (
