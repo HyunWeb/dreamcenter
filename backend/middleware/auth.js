@@ -54,4 +54,4 @@ const requireAdmin = async (req, res, next) => {
   }
 };
 
-module.exports = { requireLogin, requireAdmin };
+module.exports = { requireLogin, requireAdmin, findUserFromToken };

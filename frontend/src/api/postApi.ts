@@ -327,23 +327,16 @@ export const PostQuestion = async (formData: FormData) => {
   }
 };
 
+// 비밀번호가 맞으면 { match: true, question, answer }를 받는다.
+// 틀리면 { match: false }, 여러 번 틀리면 429와 안내 문구가 온다.
 export const PostMatchPassword = async (password: string, postId: number) => {
   const data = { password: password, postId: postId };
   try {
     const response = await API.post(`api/Question/Password`, data);
     return response.data;
-  } catch (error) {
+  } catch (error: any) {
     console.error("비밀번호 매치 실패", error);
-  }
-};
-
-export const GetMatchPassword = async (postId: number) => {
-  const data = { postId: postId };
-  try {
-    const response = await API.post(`api/Question/GetPassword`, data);
-    return response.data;
-  } catch (error) {
-    console.error("비밀번호 불러오기 실패", error);
+    return error?.response?.data ?? { match: false };
   }
 };
 
@@ -357,12 +350,14 @@ export const GetMyReservation = async (postId: number) => {
   }
 };
 
+// 비공개 질문을 볼 권한이 없으면 { code: "PRIVATE" }를 돌려준다.
 export const GetQuestion = async (id: string) => {
   try {
     const response = await API.get(`api/Question/${id}`);
     return response.data;
-  } catch (error) {
+  } catch (error: any) {
     console.error("질문 가져오기 실패", error);
+    return error?.response?.data;
   }
 };
 
@@ -370,8 +365,9 @@ export const GetAnswer = async (id: string) => {
   try {
     const response = await API.get(`api/Answer/${id}`);
     return response.data;
-  } catch (error) {
+  } catch (error: any) {
     console.error("답변 가져오기 실패", error);
+    return error?.response?.data;
   }
 };
 

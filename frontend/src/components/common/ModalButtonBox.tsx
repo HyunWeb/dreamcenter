@@ -1,9 +1,7 @@
-import React, { SetStateAction } from "react";
+import React from "react";
 import styled from "styled-components";
 import Button from "./Button";
-import { ControlModalStore, useAlertStore } from "@/store/userStore";
-import { PostMatchPassword } from "@/api/postApi";
-import { useNavigate } from "react-router-dom";
+import { ControlModalStore } from "@/store/userStore";
 
 const ButtonBox = styled.div`
   display: flex;
@@ -22,30 +20,14 @@ const StyleButton = styled(Button)`
   }
 `;
 type ButtonProps = {
-  password: string[];
-  setPassword: React.Dispatch<SetStateAction<string[]>>;
+  onSubmit: () => void;
 };
-export default function ModalButtonBox({ password, setPassword }: ButtonProps) {
-  const { showAlert } = useAlertStore();
-  const { setViewModal, postId } = ControlModalStore();
+
+export default function ModalButtonBox({ onSubmit }: ButtonProps) {
+  const { setViewModal } = ControlModalStore();
   const handleHideModal = () => {
     setViewModal(false);
   };
-  const navigate = useNavigate();
-
-  const handleSubmit = async () => {
-    if (!postId) return;
-    const Password = password.join("");
-    const res = await PostMatchPassword(Password, postId);
-    if (res.match) {
-      setViewModal(false);
-      navigate(`/questions/${postId}`);
-    } else {
-      showAlert("비밀번호가 일치하지 않습니다.");
-      setPassword(["", "", "", ""]);
-    }
-  };
-
   return (
     <ButtonBox>
       <StyleButton
@@ -58,7 +40,7 @@ export default function ModalButtonBox({ password, setPassword }: ButtonProps) {
         name="입력"
         Bgcolor="green"
         TitleColor="white"
-        onClick={handleSubmit}
+        onClick={onSubmit}
       />
     </ButtonBox>
   );
