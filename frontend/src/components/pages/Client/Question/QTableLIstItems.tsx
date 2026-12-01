@@ -1,4 +1,4 @@
-import { ControlModalStore, ReservationMyListStore } from "@/store/userStore";
+import { ReservationMyListStore } from "@/store/userStore";
 import { QuestionData } from "@/types/forms";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -57,7 +57,6 @@ export default function QTableLIstItems({
 }: TableListItemProps) {
   const navigate = useNavigate();
   const { currentPage } = ReservationMyListStore();
-  const { setViewModal, setPostId, setType } = ControlModalStore();
   const [startIndex, setStartIndex] = useState<number>(0);
   const listNumber = startIndex + orderNum;
   // 날짜 조정
@@ -73,14 +72,10 @@ export default function QTableLIstItems({
     setStartIndex((currentPage - 1) * limit + 1);
   }, [currentPage]);
 
+  // 비공개 글도 상세 페이지로 이동한다. 관리자·작성자는 바로 보고,
+  // 그 외에는 상세 페이지가 비밀번호 창을 띄운다.
   const handleClick = () => {
-    if (form.isPrivate) {
-      setViewModal(true);
-      setPostId(form.id);
-      setType("privateLock");
-    } else {
-      navigate(`/questions/${form.id}`);
-    }
+    navigate(`/questions/${form.id}`);
   };
   return (
     <TableRow $form={form.is_confirmed} $private={form.isPrivate}>

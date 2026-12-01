@@ -19,6 +19,37 @@ const {
   Footer,
 } = require("../models");
 const { sequelize } = require("../models");
+const { findUserFromToken } = require("../middleware/auth");
+
+// ---- 비공개 질문 ----
+// 비공개 질문의 본문(제목·내용·첨부)과 답변은 관리자, 작성자 본인,
+// 또는 맞는 비밀번호를 보낸 사람에게만 내려준다.
+const PRIVATE_QUESTION = {
+  code: "PRIVATE",
+  message: "비공개 질문입니다. 비밀번호를 입력해 주세요.",
+};
+
+const canViewPrivate = (question, user) =>
+  !!user && (user.role === "admin" || user.sns_id === question.sns_id);
+
+// 목록·검색용: 비공개 질문은 제목·내용·첨부를 비운다.
+const maskPrivateQuestion = (row) => {
+  const data = row.toJSON ? row.toJSON() : { ...row };
+  delete data.privatePWD;
+  if (data.isPrivate) {
+    data.title = null;
+    data.message = null;
+    data.file = null;
+  }
+  return data;
+};
+
+// 비밀번호 대입 방지: 같은 글에 5번 틀리면 10분 동안 확인을 막는다.
+// 백엔드가 프록시 뒤에 있어 요청자 IP를 믿을 수 없으므로 글 번호 기준으로 센다.
+// (작성자·관리자는 비밀번호 없이 볼 수 있으므로 잠겨도 영향이 없다.)
+const PASSWORD_MAX_FAILS = 5;
+const PASSWORD_LOCK_MS = 10 * 60 * 1000;
+const passwordFails = new Map(); // postId -> { count, lockedUntil }
 
 const multer = require("multer");
 const sharp = require("sharp");
@@ -742,12 +773,14 @@ exports.GetPageCount = async (req, res) => {
 
       case "QuestionSubmitList":
         result = await QuestionSubmit.count();
-        TotalItems = await QuestionSubmit.findAll({
-          attributes: { exclude: ["privatePWD"] },
-          limit: limit,
-          offset: startIndex,
-          order: [["createdAt", "DESC"]],
-        });
+        TotalItems = (
+          await QuestionSubmit.findAll({
+            attributes: { exclude: ["privatePWD"] },
+            limit: limit,
+            offset: startIndex,
+            order: [["createdAt", "DESC"]],
+          })
+        ).map(maskPrivateQuestion); // 비공개 글은 제목·내용·첨부를 비운다
         break;
 
       // case "GalleryImage":
@@ -873,50 +906,48 @@ exports.PostQuestionSubmit = [
 ];
 
 exports.PostMatchPassword = async (req, res) => {
-  // 서버에서 게시글 불러와서 비밀번호가 같은지 확인
-  const password = req.body.password;
-  const postId = req.body.postId;
+  // 비밀번호가 맞으면 비공개 질문과 답변을 함께 돌려준다.
+  const password = String(req.body.password ?? "");
+  const postId = String(req.body.postId ?? "");
   try {
-    const response = await QuestionSubmit.findOne({ where: { id: postId } });
-    const result = response.privatePWD === password ? true : false;
-    return res.status(200).json({ match: result });
+    const now = Date.now();
+    const fail = passwordFails.get(postId);
+    if (fail && fail.lockedUntil > now) {
+      const minutes = Math.ceil((fail.lockedUntil - now) / 60000);
+      return res.status(429).json({
+        code: "TOO_MANY_ATTEMPTS",
+        match: false,
+        message: `비밀번호를 여러 번 틀려 ${minutes}분 뒤에 다시 시도할 수 있습니다.`,
+      });
+    }
+
+    const question = await QuestionSubmit.findOne({ where: { id: postId } });
+    if (!question) {
+      return res
+        .status(404)
+        .json({ match: false, message: "존재하지 않는 질문입니다." });
+    }
+
+    if (!question.privatePWD || question.privatePWD !== password) {
+      // 잠금이 풀린 뒤에는 다시 0회부터 센다.
+      const count = (fail && !fail.lockedUntil ? fail.count : 0) + 1;
+      passwordFails.set(
+        postId,
+        count >= PASSWORD_MAX_FAILS
+          ? { count: 0, lockedUntil: now + PASSWORD_LOCK_MS }
+          : { count, lockedUntil: 0 }
+      );
+      return res.status(200).json({ match: false });
+    }
+
+    passwordFails.delete(postId);
+    const answer = await Answer.findOne({ where: { question_id: question.id } });
+    const result = question.toJSON();
+    delete result.privatePWD;
+    return res.status(200).json({ match: true, question: result, answer });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "비밀번호 확인 실패(서버)" });
-  }
-};
-
-exports.GetMatchPassword = async (req, res) => {
-  // 관리자일경우 비밀번호를 불러와서 알려주기
-  const postId = req.body.postId;
-  const token = req.cookies.token;
-  if (!token) {
-    return res.json({ code: "NO_TOKEN", message: "로그인이 필요합니다." });
-  }
-  try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await User.findOne({ where: { sns_id: decoded.userID } });
-    if (user.role !== "admin") {
-      return res.status(200).json({
-        role: "user",
-        message: "관리자 권한이 존재하지않습니다.",
-      });
-    }
-    const response = await QuestionSubmit.findOne({ where: { id: postId } });
-    if (!Number(response.isPrivate)) {
-      return res.status(200).json({
-        role: "admin",
-        message: "이미 공개된 게시글입니다.",
-      });
-    }
-    return res.status(200).json({
-      role: "admin",
-      message: "관리자 권한으로 비밀번호가 제공됩니다.",
-      password: response.privatePWD,
-    });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "비밀번호 불러오기 실패(서버)" });
   }
 };
 
@@ -948,6 +979,13 @@ exports.GetQuestion = async (req, res) => {
       where: { id: postId },
       attributes: { exclude: ["privatePWD"] },
     });
+    if (!result) {
+      return res.status(404).json({ message: "존재하지 않는 질문입니다." });
+    }
+    // 비공개 글은 관리자·작성자만 바로 볼 수 있다. 그 외에는 비밀번호 확인을 거친다.
+    if (result.isPrivate && !canViewPrivate(result, await findUserFromToken(req))) {
+      return res.status(403).json(PRIVATE_QUESTION);
+    }
     return res.status(200).json({ result: result });
   } catch (err) {
     console.error(err);
@@ -957,6 +995,17 @@ exports.GetQuestion = async (req, res) => {
 exports.GetAnswer = async (req, res) => {
   const postId = req.params.id;
   try {
+    // 비공개 질문의 답변도 질문과 같은 기준으로 보호한다.
+    const question = await QuestionSubmit.findOne({
+      where: { id: postId },
+      attributes: ["id", "sns_id", "isPrivate"],
+    });
+    if (
+      question?.isPrivate &&
+      !canViewPrivate(question, await findUserFromToken(req))
+    ) {
+      return res.status(403).json(PRIVATE_QUESTION);
+    }
     const result = await Answer.findOne({
       where: { question_id: postId },
     });
@@ -1050,11 +1099,13 @@ exports.GetSearch = async (req, res) => {
         : {};
     }
 
-    const result = await QuestionSubmit.findAll({
+    const rows = await QuestionSubmit.findAll({
       where,
       attributes: { exclude: ["privatePWD"] },
       order: [["createdAt", "DESC"]],
     });
+    // 작성자 검색은 비공개 글도 목록에 나오므로 본문을 비워서 보낸다.
+    const result = rows.map(maskPrivateQuestion);
     res.status(200).json({ success: true, result });
   } catch (err) {
     console.error(err);

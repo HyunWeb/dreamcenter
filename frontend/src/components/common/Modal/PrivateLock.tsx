@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import styled from "styled-components";
 import { ControlModalStore, useAlertStore } from "@/store/userStore";
-import { GetMatchPassword, PostMatchPassword } from "@/api/postApi";
+import { PostMatchPassword } from "@/api/postApi";
 import { useNavigate } from "react-router-dom";
 import ModalButtonBox from "../ModalButtonBox";
 
@@ -92,17 +92,6 @@ export default function PrivateLock() {
   const { setViewModal, postId } = ControlModalStore();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (!postId) return;
-    const fetchPassword = async () => {
-      const res = await GetMatchPassword(postId);
-      if (res.role === "admin" && res.password) {
-        showAlert(`관리자 권한 비밀번호 : ${res.password}`);
-      }
-    };
-    fetchPassword();
-  }, []);
-
   const handleChange = (index: number, value: string) => {
     if (!/^\d?$/.test(value)) return;
     const newPassword = [...password];
@@ -114,15 +103,19 @@ export default function PrivateLock() {
     }
   };
 
+  // 비밀번호가 맞으면 서버가 질문과 답변을 함께 보내준다.
+  // 상세 페이지로 넘겨서 그대로 그린다. (상세 페이지는 비공개 글을 직접 받아올 수 없다)
   const handleSubmit = async () => {
     if (!postId) return;
     const Password = password.join("");
     const res = await PostMatchPassword(Password, postId);
-    if (res.match) {
+    if (res?.match) {
       setViewModal(false);
-      navigate(`/questions/${postId}`);
+      navigate(`/questions/${postId}`, {
+        state: { question: res.question, answer: res.answer },
+      });
     } else {
-      showAlert("비밀번호가 일치하지 않습니다.");
+      showAlert(res?.message || "비밀번호가 일치하지 않습니다.");
       setPassword(["", "", "", ""]);
     }
   };
@@ -176,7 +169,7 @@ export default function PrivateLock() {
           );
         })}
       </InputWrap>
-      <ModalButtonBox password={password} setPassword={setPassword} />
+      <ModalButtonBox onSubmit={handleSubmit} />
     </Div>
   );
 }
