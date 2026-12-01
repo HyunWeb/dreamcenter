@@ -44,7 +44,6 @@ const {
   GetMainAbout,
   GetMainGallery,
   GetGalleryPage,
-  GetMatchPassword,
   GetMyReservation,
   GetGeocode,
   PostLocation,
@@ -84,7 +83,6 @@ router.put("/AdminReservation/confirm", requireAdmin, PutUpdateConfirm);
 router.put("/AdminReservation/Unconfirm", requireAdmin, PutUnUpdateConfirm);
 router.post("/Question/submit", PostQuestionSubmit);
 router.post("/Question/Password", PostMatchPassword);
-router.post("/Question/GetPassword", GetMatchPassword);
 router.get("/Question/search", GetSearch);
 router.get("/Question/:id", GetQuestion);
 router.get("/Answer/:id", GetAnswer);
