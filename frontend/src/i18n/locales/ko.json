@@ -24,7 +24,25 @@
     "saveFailed": "저장에 실패했습니다.",
     "savedOk": "성공적으로 저장되었습니다.",
     "editText": "문구 수정",
-    "editInfo": "정보 수정"
+    "editInfo": "정보 수정",
+    "back": "뒤로가기",
+    "change": "변경",
+    "deleteDone": "삭제가 완료되었습니다.",
+    "registerDone": "등록이 완료되었습니다.",
+    "contentPlaceholder": "내용을 입력해 주세요",
+    "enterContentDot": "내용을 입력해주세요",
+    "photoLabel": "사진첨부",
+    "writer": "글쓴이",
+    "titleLabel": "제목",
+    "number": "번호",
+    "registeredAt": "등록일",
+    "loading": "불러오는 중…",
+    "selectAll": "전체선택",
+    "unselectAll": "선택해제",
+    "delete": "삭제",
+    "select": "선택",
+    "loginRequired": "로그인 후 이용해주세요",
+    "adminOnly": "관리자만 이용할 수 있는 페이지입니다."
   },
   "nav": {
     "schools": "대학안내",
@@ -38,7 +56,9 @@
   "login": {
     "honorific": "님",
     "naverLogout": "네이버 로그아웃",
-    "naverLogin": "네이버 로그인"
+    "naverLogin": "네이버 로그인",
+    "failed": "로그인에 실패하였습니다.",
+    "noCode": "로그인에 필요한 url 코드가 없습니다."
   },
   "footer": {
     "defaultTitle": "UZBEKISTAN MEDICAL SCHOOLS",
@@ -107,6 +127,18 @@
     "location": {
       "title": "오시는 길 | 드림유학원",
       "description": "드림유학원 위치와 상담 예약 방법을 안내합니다. 우즈베키스탄 의대 유학 상담은 사전 예약 후 방문해주세요."
+    },
+    "questions": {
+      "title": "유학 상담 질문게시판 | 드림유학원",
+      "description": "우즈베키스탄 의대 유학 관련 궁금한 점을 드림유학원 질문게시판에서 확인하고 상담받으세요."
+    },
+    "reservation": {
+      "title": "무료 상담 예약 | 드림유학원",
+      "description": "우즈베키스탄 의대 유학 상담을 예약하세요. 드림유학원이 입시상담부터 입학절차까지 안내해드립니다."
+    },
+    "adminReservation": {
+      "title": "예약관리 | 드림유학원",
+      "description": "관리자 전용 예약 관리 페이지입니다."
     }
   },
   "main": {
@@ -184,7 +216,8 @@
     "syncDone": "블로그 동기화가 완료되었습니다.",
     "syncButton": "블로그 동기화",
     "source": "네이버 블로그",
-    "syncFailed": "블로그 소식을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."
+    "syncFailed": "블로그 소식을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    "loadFailed": "블로그 소식을 불러오지 못했습니다."
   },
   "gallery": {
     "pageTitle": "갤러리",
@@ -214,5 +247,92 @@
       "weekends": "주말",
       "everyday": "연중무휴"
     }
+  },
+  "questions": {
+    "pageTitle": "질문게시판",
+    "detailTitle": "질문확인",
+    "writeTitle": "질문 등록",
+    "answered": "답변완료",
+    "waiting": "답변대기",
+    "privateRow": "[비공개 질문입니다]",
+    "answerStatus": "답변여부",
+    "write": "글쓰기",
+    "answerTitle": "고객센터 담당자의 답변",
+    "cancelInput": "입력취소",
+    "editAnswer": "답변수정",
+    "addAnswer": "답변달기",
+    "deleteQuestion": "질문삭제",
+    "imageAlt": "질문 등록 이미지",
+    "passwordPlaceholder": "4자리 숫자를 입력해주세요",
+    "titlePlaceholder": "제목을 입력해주세요",
+    "requireTitleMessage": "제목과 질문사항을 모두 입력해주세요",
+    "requirePassword": "비공개 비밀번호 4자리를 모두 입력해주세요",
+    "noSearchResult": "검색 결과가 존재하지 않습니다.",
+    "searchPlaceholder": "검색어를 입력하세요",
+    "answerClosed": "입력창이 닫힙니다.",
+    "answerSaved": "답변이 등록되었습니다.",
+    "writeAnswer": "답변 작성",
+    "answerLabel": "답변사항",
+    "messageLabel": "질문사항",
+    "setPrivate": "비공개로 설정",
+    "password": "비밀번호",
+    "locked": {
+      "title": "비공개 질문입니다",
+      "line1": "작성자가 비밀번호를 설정한 질문입니다.",
+      "line2": "비밀번호를 입력하면 질문과 답변을 볼 수 있습니다.",
+      "toList": "목록으로",
+      "enterPassword": "비밀번호 입력"
+    }
+  },
+  "reservation": {
+    "pageTitle": "예약상담",
+    "myListTitle": "나의 문의/신청내역",
+    "adminTitle": "예약관리",
+    "fields": {
+      "name": "이름",
+      "phone": "연락처",
+      "date": "상담날짜",
+      "dateTime": "상담 일시",
+      "age": "나이",
+      "school": "학교명/전공/최종학력",
+      "schoolShort": "학교/전공/학력",
+      "schoolAdmin": "최종학력/학교명/전공",
+      "admission": "신입학/편입학",
+      "recommender": "추천인",
+      "message": "핵심문의사항",
+      "photo": "사진첨부",
+      "agreePrivacy": "개인정보 수집 동의",
+      "applicant": "신청인",
+      "confirmStatus": "확인여부"
+    },
+    "admission": {
+      "select": "지원전공 선택",
+      "new": "신입학",
+      "transfer": "편입학"
+    },
+    "requiredMissing": "필수 항목을 입력해주세요: {{fields}}",
+    "descLine1": "모든 상담은 아래 예약을 한 경우에만 진행이 가능합니다. ",
+    "descLine2": "정확하지 않거나 성실하지 않은 답변은 상담이 어려울 수있습니다. 감사합니다.",
+    "transferNote": "※ 편입 문의는 uzbekdoctordream@gmail.com 으로 성적 증명서 보내주세요",
+    "agreePrivacy": "개인정보 수집에 동의합니다.",
+    "viewPrivacy": "내용 보기",
+    "agePlaceholder": "만 나이를 입력해주세요",
+    "timeSelect": "시간 선택",
+    "noFiles": "선택된 파일이 존재하지 않습니다.",
+    "namePlaceholder": "홍길동",
+    "schoolPlaceholder": "ex) 한국대학교 경영학과 재학중",
+    "confirmed": "확인완료",
+    "unconfirmed": "미확인",
+    "unconfirm": "확인해제",
+    "cancelConfirm": "확인취소",
+    "toList": "목록보기",
+    "deleted": "예약 내역이 삭제되었습니다.",
+    "confirmDone": "확인 처리 되었습니다.",
+    "unconfirmDone": "확인 해제 되었습니다.",
+    "toggled": "확인 전환 처리되었습니다.",
+    "notFound": "예약 내역을 찾을 수 없습니다.",
+    "statusConfirmed": "✓ 상담 확인 완료",
+    "statusWaiting": "상담 확인 대기 중",
+    "attachmentAlt": "예약상담 첨부 이미지"
   }
 }

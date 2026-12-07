@@ -1,4 +1,5 @@
 import React, { SetStateAction, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 
 import "react-datepicker/dist/react-datepicker.css";
@@ -156,6 +157,7 @@ type props = {
   setSelectTab: React.Dispatch<SetStateAction<boolean>>;
 };
 export default function FormSection({ setSelectTab }: props) {
+  const { t } = useTranslation();
   const { setViewModal, setType } = ControlModalStore();
   const { showAlert } = useAlertStore();
   const {
@@ -187,35 +189,45 @@ export default function FormSection({ setSelectTab }: props) {
     ok: boolean;
     focusId: string;
   }[] = [
-    { key: "name", label: "이름", ok: name.trim() !== "", focusId: "name" },
+    {
+      key: "name",
+      label: t("reservation.fields.name"),
+      ok: name.trim() !== "",
+      focusId: "name",
+    },
     {
       key: "phone",
-      label: "연락처",
+      label: t("reservation.fields.phone"),
       ok: phone.length === 13,
       focusId: "phone1",
     },
     {
       key: "date",
-      label: "상담날짜",
+      label: t("reservation.fields.date"),
       ok: date !== "" && time !== "",
       focusId: date === "" ? "consultDate" : "consultTime",
     },
-    { key: "age", label: "나이", ok: age !== "", focusId: "age" },
+    {
+      key: "age",
+      label: t("reservation.fields.age"),
+      ok: age !== "",
+      focusId: "age",
+    },
     {
       key: "school",
-      label: "학교명/전공/최종학력",
+      label: t("reservation.fields.school"),
       ok: school.trim() !== "",
       focusId: "school",
     },
     {
       key: "admission",
-      label: "신입학/편입학",
+      label: t("reservation.fields.admission"),
       ok: admission !== "",
       focusId: "admissionType",
     },
     {
       key: "agreePrivacy",
-      label: "개인정보 수집 동의",
+      label: t("reservation.fields.agreePrivacy"),
       ok: agreePrivacy,
       focusId: "agreePrivacy",
     },
@@ -236,7 +248,9 @@ export default function FormSection({ setSelectTab }: props) {
     if (missing.length > 0) {
       setInvalidKeys(missing.map((c) => c.key));
       showAlert(
-        `필수 항목을 입력해주세요: ${missing.map((c) => c.label).join(", ")}`
+        t("reservation.requiredMissing", {
+          fields: missing.map((c) => c.label).join(", "),
+        })
       );
       const first = document.getElementById(missing[0].focusId);
       first?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -273,19 +287,19 @@ export default function FormSection({ setSelectTab }: props) {
   return (
     <div>
       <Description className="description">
-        모든 상담은 아래 예약을 한 경우에만 진행이 가능합니다. <br />
-        정확하지 않거나 성실하지 않은 답변은 상담이 어려울 수있습니다.
-        감사합니다.
+        {t("reservation.descLine1")}
+        <br />
+        {t("reservation.descLine2")}
       </Description>
       <Form>
         <Fieldset>
-          <FormRow htmlFor="userId" label="글쓴이" required={true}>
+          <FormRow htmlFor="userId" label={t("common.writer")} required={true}>
             <UserIdInputGroup type="readOnly" />
           </FormRow>
 
           <FormRow
             htmlFor="name"
-            label="이름"
+            label={t("reservation.fields.name")}
             required={true}
             invalid={isInvalid("name")}
           >
@@ -294,7 +308,7 @@ export default function FormSection({ setSelectTab }: props) {
 
           <FormRow
             htmlFor="phone1"
-            label="연락처"
+            label={t("reservation.fields.phone")}
             required={true}
             invalid={isInvalid("phone")}
           >
@@ -303,7 +317,7 @@ export default function FormSection({ setSelectTab }: props) {
 
           <FormRow
             htmlFor="consultDate"
-            label="상담날짜"
+            label={t("reservation.fields.date")}
             required={true}
             invalid={isInvalid("date")}
           >
@@ -312,7 +326,7 @@ export default function FormSection({ setSelectTab }: props) {
 
           <FormRow
             htmlFor="age"
-            label="나이"
+            label={t("reservation.fields.age")}
             required={true}
             invalid={isInvalid("age")}
           >
@@ -321,7 +335,7 @@ export default function FormSection({ setSelectTab }: props) {
 
           <FormRow
             htmlFor="school"
-            label="학교명/전공/최종학력"
+            label={t("reservation.fields.school")}
             required={true}
             invalid={isInvalid("school")}
           >
@@ -330,7 +344,7 @@ export default function FormSection({ setSelectTab }: props) {
 
           <FormRow
             htmlFor="admissionType"
-            label="신입학/편입학"
+            label={t("reservation.fields.admission")}
             required={true}
             invalid={isInvalid("admission")}
           >
@@ -338,16 +352,20 @@ export default function FormSection({ setSelectTab }: props) {
           </FormRow>
 
           <Span className="description">
-            ※ 편입 문의는 uzbekdoctordream@gmail.com 으로 성적 증명서 보내주세요
+            {t("reservation.transferNote")}
           </Span>
 
-          <FormRow htmlFor="recommender" label="추천인" required={false}>
+          <FormRow
+            htmlFor="recommender"
+            label={t("reservation.fields.recommender")}
+            required={false}
+          >
             <RecommenderInputGroup />
           </FormRow>
 
           <FormRow
             htmlFor="inquiry"
-            label="핵심문의사항"
+            label={t("reservation.fields.message")}
             required={false}
             NeedWrapper={false}
           >
@@ -358,13 +376,13 @@ export default function FormSection({ setSelectTab }: props) {
               }
               name="inquiry"
               id="inquiry"
-              placeholder="내용을 입력해 주세요"
+              placeholder={t("common.contentPlaceholder")}
             />
           </FormRow>
 
           <FormRow
             htmlFor="photoUpload"
-            label="사진첨부"
+            label={t("reservation.fields.photo")}
             required={false}
             NeedWrapper={false}
           >
@@ -381,18 +399,18 @@ export default function FormSection({ setSelectTab }: props) {
                 checked={agreePrivacy}
                 onChange={handleAgreePrivacy}
               />
-              개인정보 수집에 동의합니다.
+              {t("reservation.agreePrivacy")}
               {/* <a href="/privacy" target="_blank" rel="noopener noreferrer">
               내용 보기
             </a> */}
             </AgreeLabel>
             <button type="button" onClick={handlePrivacy}>
-              내용 보기
+              {t("reservation.viewPrivacy")}
             </button>
           </PrivacyBox>
         </Fieldset>
       </Form>
-      <SubmitButton onClick={handleSubmit}>등록</SubmitButton>
+      <SubmitButton onClick={handleSubmit}>{t("common.register")}</SubmitButton>
     </div>
   );
 }

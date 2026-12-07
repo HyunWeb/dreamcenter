@@ -1,4 +1,5 @@
 import PageHeader from "@/components/common/PageHeader";
+import { useTranslation } from "react-i18next";
 import React, { useRef, useState } from "react";
 import styled from "styled-components";
 import FormRow from "./Reservation/InputGroup/FormRow";
@@ -54,6 +55,7 @@ const PrivateLabel = styled.label`
   }
 `;
 export default function QuestionWritePage() {
+  const { t } = useTranslation();
   const { privateChecked, setPrivateChecked } = QuestionWritePageStore();
 
   const handlePrivateChecked = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -62,17 +64,17 @@ export default function QuestionWritePage() {
   return (
     <div>
       <PageHeader
-        title="질문 등록"
-        root="질문게시판"
+        title={t("questions.writeTitle")}
+        root={t("questions.pageTitle")}
         root1Url="/questions"
-        root2="질문 등록"
+        root2={t("questions.writeTitle")}
       />
 
       <Section>
         <Form>
           <FormRow
             htmlFor="userId"
-            label="글쓴이"
+            label={t("common.writer")}
             required={true}
             NeedWrapper={false}
           >
@@ -80,7 +82,7 @@ export default function QuestionWritePage() {
           </FormRow>
           <FormRow
             htmlFor="Title"
-            label="제목"
+            label={t("common.titleLabel")}
             required={true}
             NeedWrapper={false}
           >
@@ -88,7 +90,7 @@ export default function QuestionWritePage() {
           </FormRow>
           <FormRow
             htmlFor="Message"
-            label="질문사항"
+            label={t("questions.messageLabel")}
             required={true}
             NeedWrapper={false}
           >
@@ -96,7 +98,7 @@ export default function QuestionWritePage() {
           </FormRow>
           <FormRow
             htmlFor="photoUpload"
-            label="사진첨부"
+            label={t("common.photoLabel")}
             required={false}
             NeedWrapper={false}
           >
@@ -110,12 +112,12 @@ export default function QuestionWritePage() {
               checked={privateChecked}
               onChange={handlePrivateChecked}
             />
-            비공개로 설정
+            {t("questions.setPrivate")}
           </PrivateLabel>
           {privateChecked && (
             <FormRow
               htmlFor="PrivatePassword"
-              label="비밀번호"
+              label={t("questions.password")}
               required={false}
               NeedWrapper={false}
             >

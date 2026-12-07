@@ -20,6 +20,9 @@ i18n.use(initReactI18next).init({
     escapeValue: false, // React가 이미 XSS를 막아준다
   },
   returnNull: false,
+  // 문구가 파일에 함께 들어 있으므로 바로(동기로) 초기화한다.
+  // 스토어 기본값처럼 컴포넌트 밖에서 i18n.t()를 쓰는 곳이 시작 직후에도 문구를 받는다.
+  initImmediate: false,
 });
 
 export default i18n;

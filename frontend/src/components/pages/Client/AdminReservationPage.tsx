@@ -1,4 +1,5 @@
 import PageHeader from "@/components/common/PageHeader";
+import { useTranslation } from "react-i18next";
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import ButtonWrap from "./Reservation/ButtonWrap";
@@ -103,6 +104,7 @@ const ButtonBox = styled.div`
   margin-top: 70px;
 `;
 export default function AdminReservationPage() {
+  const { t } = useTranslation();
   const { showAlert } = useAlertStore();
   const [form, setForm] = useState<FormData[]>([]);
   const { isLogin, role } = useUserStore();
@@ -110,25 +112,25 @@ export default function AdminReservationPage() {
   const { viewMode, setViewMode } = ReservationMyListStore();
   const currentDetail = form.find((item) => item.id === viewMode[1]);
   const labelArray: { label: string; key: keyof FormData }[] = [
-    { label: "글쓴이", key: "userId" },
-    { label: "이름", key: "name" },
-    { label: "연락처", key: "phone" },
-    { label: "상담날짜", key: "date" },
-    { label: "나이", key: "age" },
-    { label: "최종학력/학교명/전공", key: "school" },
-    { label: "신입학/편입학", key: "admission" },
-    { label: "추천인", key: "recommender" },
-    { label: "핵심문의사항", key: "message" },
+    { label: t("common.writer"), key: "userId" },
+    { label: t("reservation.fields.name"), key: "name" },
+    { label: t("reservation.fields.phone"), key: "phone" },
+    { label: t("reservation.fields.date"), key: "date" },
+    { label: t("reservation.fields.age"), key: "age" },
+    { label: t("reservation.fields.schoolAdmin"), key: "school" },
+    { label: t("reservation.fields.admission"), key: "admission" },
+    { label: t("reservation.fields.recommender"), key: "recommender" },
+    { label: t("reservation.fields.message"), key: "message" },
   ];
   useEffect(() => {
     if (!isLogin) {
-      showAlert("로그인 후 이용해주세요");
+      showAlert(t("common.loginRequired"));
       navigate("/", { replace: true });
       return;
     }
     // 화면 차단은 편의용이고, 실제 데이터는 서버가 관리자만 내려준다.
     if (role !== "admin") {
-      showAlert("관리자만 이용할 수 있는 페이지입니다.");
+      showAlert(t("common.adminOnly"));
       navigate("/", { replace: true });
       return;
     }
@@ -145,24 +147,33 @@ export default function AdminReservationPage() {
     if (!currentDetail) return;
     const res = await ChangeChackState(currentDetail?.id);
     setViewMode(["list", 0]);
-    showAlert("확인 전환 처리되었습니다.");
+    showAlert(t("reservation.toggled"));
   };
   return (
     <Div>
       <SeoHead
-        title="예약관리 | 드림유학원"
-        description="관리자 전용 예약 관리 페이지입니다."
+        title={t("seo.adminReservation.title")}
+        description={t("seo.adminReservation.description")}
         path="/adminReservation"
         noindex
       />
-      <PageHeader title="예약관리" root="예약관리" />
+      <PageHeader
+        title={t("reservation.adminTitle")}
+        root={t("reservation.adminTitle")}
+      />
       <Section $viewMode={viewMode[0]}>
         {viewMode[0] === "list" ? (
           <>
             <ButtonWrap form={form} setForm={setForm} type="AdminPage" />
             <TableForm<FormData>
               form={form}
-              headers={["선택", "번호", "신청인", "등록일", "확인여부"]}
+              headers={[
+              t("common.select"),
+              t("common.number"),
+              t("reservation.fields.applicant"),
+              t("common.registeredAt"),
+              t("reservation.fields.confirmStatus"),
+            ]}
             >
               {form.map((form, index) => {
                 return (
@@ -189,10 +200,10 @@ export default function AdminReservationPage() {
                   );
                 })}
                 <li className="PhotoRow">
-                  <strong>사진첨부</strong>
+                  <strong>{t("reservation.fields.photo")}</strong>
                   {JSON.parse(currentDetail.file).map((file: string) => {
                     return (
-                      <img src={file} alt="예약상담 첨부 이미지" key={file} />
+                      <img src={file} alt={t("reservation.attachmentAlt")} key={file} />
                     );
                   })}
                 </li>
@@ -205,14 +216,14 @@ export default function AdminReservationPage() {
         <ButtonBox>
           {currentDetail?.is_confirmed ? (
             <StyleButton
-              name="확인취소"
+              name={t("reservation.cancelConfirm")}
               Bgcolor="red"
               TitleColor="white"
               onClick={handleCheck}
             />
           ) : (
             <StyleButton
-              name="확인완료"
+              name={t("reservation.confirmed")}
               Bgcolor="green"
               TitleColor="white"
               onClick={handleCheck}
@@ -220,7 +231,7 @@ export default function AdminReservationPage() {
           )}
 
           <StyleButton
-            name="목록보기"
+            name={t("reservation.toList")}
             Bgcolor="grey"
             TitleColor="darkGrey"
             onClick={handleViewMode}

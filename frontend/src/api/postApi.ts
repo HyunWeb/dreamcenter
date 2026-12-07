@@ -5,6 +5,7 @@ import {
 } from "@/types/forms";
 import axios from "axios";
 import { useAlertStore } from "@/store/userStore";
+import i18n from "@/i18n";
 
 const API = axios.create({
   baseURL: process.env.REACT_APP_API_URL,
@@ -95,7 +96,7 @@ export const getNews = async () => {
     return {
       message: [],
       error:
-        err?.response?.data?.error || "블로그 소식을 불러오지 못했습니다.",
+        err?.response?.data?.error || i18n.t("news.loadFailed"),
     };
   }
 };

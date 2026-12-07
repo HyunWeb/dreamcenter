@@ -1,10 +1,12 @@
 import axios from "axios";
+import { useTranslation } from "react-i18next";
 import React, { useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { postLogin } from "../../../api/postApi";
 import { useAlertStore, useUserStore } from "../../../store/userStore";
 
 export default function NaverLogin() {
+  const { t } = useTranslation();
   const { showAlert } = useAlertStore();
   const [searchParams] = useSearchParams();
   const code = searchParams.get("code");
@@ -30,10 +32,10 @@ export default function NaverLogin() {
         })
         .catch((error) => {
           console.error("로그인 실패", error);
-          showAlert("로그인에 실패하였습니다.");
+          showAlert(t("login.failed"));
         });
     } else {
-      showAlert("로그인에 필요한 url 코드가 없습니다.");
+      showAlert(t("login.noCode"));
     }
   }, [code]);
   return null;

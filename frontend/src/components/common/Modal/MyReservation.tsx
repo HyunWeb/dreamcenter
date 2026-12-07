@@ -1,4 +1,5 @@
 import { GetMyReservation } from "@/api/postApi";
+import { useTranslation } from "react-i18next";
 import { ControlModalStore } from "@/store/userStore";
 import { FormData } from "@/types/forms";
 import React, { useEffect, useState } from "react";
@@ -99,6 +100,7 @@ const parseFiles = (file: string | undefined): string[] => {
 };
 
 export default function MyReservation() {
+  const { t } = useTranslation();
   const [currentDetail, setCurrentDetail] = useState<FormData>();
   const [loaded, setLoaded] = useState(false);
   const { postId } = ControlModalStore();
@@ -113,31 +115,31 @@ export default function MyReservation() {
     fetchMyReservation();
   }, []);
 
-  if (!loaded) return <Loading>불러오는 중…</Loading>;
-  if (!currentDetail) return <Loading>예약 내역을 찾을 수 없습니다.</Loading>;
+  if (!loaded) return <Loading>{t("common.loading")}</Loading>;
+  if (!currentDetail) return <Loading>{t("reservation.notFound")}</Loading>;
 
   const files = parseFiles(currentDetail.file);
   const dateTime = [currentDetail.date, currentDetail.time]
     .filter(Boolean)
     .join(" ");
   const rows: { label: string; value: string }[] = [
-    { label: "글쓴이", value: currentDetail.userId },
-    { label: "이름", value: currentDetail.name },
-    { label: "연락처", value: currentDetail.phone },
-    { label: "상담 일시", value: dateTime },
-    { label: "나이", value: currentDetail.age },
-    { label: "학교/전공/학력", value: currentDetail.school },
-    { label: "신입학/편입학", value: currentDetail.admission },
-    { label: "추천인", value: currentDetail.recommender },
-    { label: "핵심문의사항", value: currentDetail.message },
+    { label: t("common.writer"), value: currentDetail.userId },
+    { label: t("reservation.fields.name"), value: currentDetail.name },
+    { label: t("reservation.fields.phone"), value: currentDetail.phone },
+    { label: t("reservation.fields.dateTime"), value: dateTime },
+    { label: t("reservation.fields.age"), value: currentDetail.age },
+    { label: t("reservation.fields.schoolShort"), value: currentDetail.school },
+    { label: t("reservation.fields.admission"), value: currentDetail.admission },
+    { label: t("reservation.fields.recommender"), value: currentDetail.recommender },
+    { label: t("reservation.fields.message"), value: currentDetail.message },
   ];
 
   return (
     <>
       <Status $confirmed={currentDetail.is_confirmed}>
         {currentDetail.is_confirmed
-          ? "✓ 상담 확인 완료"
-          : "상담 확인 대기 중"}
+          ? t("reservation.statusConfirmed")
+          : t("reservation.statusWaiting")}
       </Status>
       <Table>
         {rows.map(({ label, value }) => (
@@ -147,13 +149,13 @@ export default function MyReservation() {
           </div>
         ))}
         <div>
-          <dt>사진첨부</dt>
+          <dt>{t("reservation.fields.photo")}</dt>
           <dd>
             {files.length > 0 ? (
               <Thumbs>
                 {files.map((url) => (
                   <a key={url} href={url} target="_blank" rel="noreferrer">
-                    <img src={url} alt="예약상담 첨부 이미지" />
+                    <img src={url} alt={t("reservation.attachmentAlt")} />
                   </a>
                 ))}
               </Thumbs>

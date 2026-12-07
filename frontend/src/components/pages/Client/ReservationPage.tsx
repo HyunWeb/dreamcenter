@@ -1,4 +1,5 @@
 import PageHeader from "@/components/common/PageHeader";
+import { useTranslation } from "react-i18next";
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import TabSwitch from "./About&Office/TabSwitch";
@@ -21,25 +22,28 @@ const Div = styled.div`
 `;
 
 export default function ReservationPage() {
+  const { t } = useTranslation();
   const [selectTab, setSelectTab] = useState(true);
   const [form, setForm] = useState<FormData[]>([]);
 
   return (
     <Div>
       <SeoHead
-        title="무료 상담 예약 | 드림유학원"
-        description="우즈베키스탄 의대 유학 상담을 예약하세요. 드림유학원이 입시상담부터 입학절차까지 안내해드립니다."
+        title={t("seo.reservation.title")}
+        description={t("seo.reservation.description")}
         path="/reservation"
       />
       <PageHeader
-        title="예약상담"
-        root="예약상담"
+        title={t("reservation.pageTitle")}
+        root={t("reservation.pageTitle")}
         root1Url="/reservation"
-        root2={selectTab ? "예약상담" : "나의 문의/신청내역"}
+        root2={
+          selectTab ? t("reservation.pageTitle") : t("reservation.myListTitle")
+        }
       />
       <TabSwitch
-        Title1="예약상담"
-        Title2="나의 문의/신청내역"
+        Title1={t("reservation.pageTitle")}
+        Title2={t("reservation.myListTitle")}
         selectTab={selectTab}
         setSelectTab={setSelectTab}
       />

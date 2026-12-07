@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import {
   MainDataProps,
   QuestionData,
@@ -392,7 +393,7 @@ interface MapProps {
 export const MapStore = create<MapProps>((set, get) => ({
   isModalOpen: false,
   setIsModalOpen: (state) => set({ isModalOpen: state }),
-  address: "대구 광역시 수성구 화랑로 8길 11-13 성화빌딩 2층",
+  address: i18n.t("location.defaultAddress"),
   setAddress: (state) => set({ address: state }),
   editAdress: "",
   setEditAdress: (state) => set({ editAdress: state }),

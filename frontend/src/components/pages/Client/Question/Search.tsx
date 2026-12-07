@@ -1,4 +1,5 @@
 import { getSearch } from "@/api/postApi";
+import { useTranslation } from "react-i18next";
 import {
   ReservationMyListStore,
   SearchStore,
@@ -52,6 +53,7 @@ interface MyListSectionProps {
 }
 
 export default function Search({ setForm }: MyListSectionProps) {
+  const { t } = useTranslation();
   const { showAlert } = useAlertStore();
   const [keyword, setKeyword] = useState("");
   const [searchField, setSearchField] = useState("title");
@@ -94,7 +96,7 @@ export default function Search({ setForm }: MyListSectionProps) {
         setSearchData(res.result); // 검색 결과 담아두기
         setForm(sliced); // 실질적인 리스트 렌더링
       } else if (res.result.length === 0) {
-        showAlert("검색 결과가 존재하지 않습니다.");
+        showAlert(t("questions.noSearchResult"));
         return;
       }
     }
@@ -106,12 +108,12 @@ export default function Search({ setForm }: MyListSectionProps) {
   return (
     <Section>
       <Select name="searchField" id="searchField" onChange={handleField}>
-        <option value="title">제목</option>
-        <option value="nickname">글쓴이</option>
+        <option value="title">{t("common.titleLabel")}</option>
+        <option value="nickname">{t("common.writer")}</option>
       </Select>
       <Input
         type="text"
-        placeholder="검색어를 입력하세요"
+        placeholder={t("questions.searchPlaceholder")}
         value={keyword}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleChange(e)}
         onKeyDown={handleKeyDown}
