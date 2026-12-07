@@ -1,4 +1,5 @@
 import { QuestionWritePageStore } from "@/store/userStore";
+import { useTranslation } from "react-i18next";
 import React from "react";
 import styled from "styled-components";
 
@@ -17,6 +18,7 @@ const Textarea = styled.textarea`
 `;
 
 export default function MessageInput() {
+  const { t } = useTranslation();
   const { message, setMessage } = QuestionWritePageStore();
 
   return (
@@ -27,7 +29,7 @@ export default function MessageInput() {
       }
       name="Message"
       id="Message"
-      placeholder="내용을 입력해 주세요"
+      placeholder={t("common.contentPlaceholder")}
     />
   );
 }

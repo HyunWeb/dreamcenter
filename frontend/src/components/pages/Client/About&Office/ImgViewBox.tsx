@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import ImgMovBtn from "./ImgMovBtn";
 import {
@@ -54,6 +55,7 @@ const ImgContainer = styled.div`
 `;
 
 export default function ImgViewBox() {
+  const { t } = useTranslation();
   const { imgPreview, index, imgList, setImagePreview, setIndex } =
     ImgPreviewStore();
   const { setIsModalOpen, setImageModal, setImageSrc } = UseModalStore();
@@ -95,7 +97,7 @@ export default function ImgViewBox() {
         {imgPreview ? (
           <img
             src={imgPreview}
-            alt="유학원 이미지"
+            alt={t("contentEdit.imageAlt")}
             onClick={() => handleOverlay(imgPreview)}
           />
         ) : (

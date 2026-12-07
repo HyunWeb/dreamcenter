@@ -60,7 +60,7 @@ require("dotenv").config();
 
 const storage = multer.memoryStorage();
 const upload = multer({ storage: storage });
-const { parseStringPromise } = require("xml2js");
+const { parseFeed } = require("../utils/rss");
 const { Op } = require("sequelize");
 
 const s3 = new S3Client({
@@ -215,52 +215,26 @@ exports.postLogout = async (req, res) => {
   res.status(200).json({ message: "로그아웃 완료" });
 };
 
+// 블로그 RSS 주소는 환경변수 RSS_URL로 바꿀 수 있다. (일본판 등 다른 블로그 연결용)
+// 값이 없으면 한국 사이트의 네이버 블로그를 쓴다.
+// 테스트용 메이크닥 페이지: https://blog.rss.naver.com/makedoc.xml
+const DEFAULT_RSS_URL = "https://blog.rss.naver.com/uzbekdoctordream.xml";
+
 exports.getNews = async (req, res) => {
-  // 테스트용 메이크닥 페이지
-  // const rssUrl = "https://blog.rss.naver.com/makedoc.xml";
-  // 배포용 우즈벡 유학원 페이지
-  const rssUrl = "https://blog.rss.naver.com/uzbekdoctordream.xml";
-
+  const rssUrl = process.env.RSS_URL || DEFAULT_RSS_URL;
   try {
-    const response = await axios.get(rssUrl, { responseType: "text" });
-    const parsed = await parseStringPromise(response.data);
-    const items = parsed.rss.channel[0].item;
-
-    const simplified = items.map((item) => {
-      const rawDescription = item.description?.[0] || ""; // 설명 전체
-      // 이미지 태그를 만난 부분부터 닫는 태그까지 탐색을 진행하다 src=를 만나면 "'를 제외한 글자가 연속으로 나오는 부분을 캡쳐해라 대소문자 상관없이
-      const imgMatch = rawDescription.match(/<img[^>]*src=["']([^"']+)["']/i);
-      const imgUrl = imgMatch ? imgMatch[1] : null; // 첫번째 배열은 이미지 태그 전체, 두번째가 내가 캡쳐한 주소 부분
-      // 이미지 태그 <img 부터 탐색을 시작해서 >를 제외한 이전 모든 부분을 탐색한다. g = 글로벌하게 글 속의 모든 img태그를 찾는다 i = 대소문자 구분없이 탐색
-      const cleanDescription = rawDescription.replace(/<img[^>]*/gi, "").trim();
-
-      const year = new Date(item.pubDate[0]).getFullYear();
-      const month = String(new Date(item.pubDate[0]).getMonth() + 1).padStart(
-        2,
-        "0"
-      );
-      const date = String(new Date(item.pubDate[0]).getDate()).padStart(2, "0");
-      const hour = String(new Date(item.pubDate[0]).getHours()).padStart(
-        2,
-        "0"
-      );
-      const minutes = String(new Date(item.pubDate[0]).getMinutes()).padStart(
-        2,
-        "0"
-      );
-      const Dates = `${year}.${month}.${date}.${hour}:${minutes}`;
-      return {
-        title: item.title[0],
-        link: item.link[0],
-        date: Dates,
-        description: cleanDescription,
-        img: imgUrl,
-      };
+    const response = await axios.get(rssUrl, {
+      responseType: "text",
+      timeout: 10000,
     });
-
-    res.status(200).json({ message: simplified });
+    const items = await parseFeed(response.data);
+    res.status(200).json({ message: items });
   } catch (err) {
-    console.error("rss 받아오기 실패", err);
+    console.error("rss 받아오기 실패", err.message);
+    // 실패해도 응답을 보내야 화면이 로딩 상태로 멈추지 않는다.
+    res
+      .status(502)
+      .json({ message: [], error: "블로그 소식을 불러오지 못했습니다." });
   }
 };
 
@@ -716,7 +690,7 @@ exports.PostReservationDelete = async (req, res) => {
     }
 
     await ReservationSubmit.destroy({ where: { id: IdArr } });
-    res.status(200).json({ message: "삭제 성공" });
+    res.status(200).json({ success: true, message: "삭제 성공" });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "내 신청내역 삭제하기 실패(서버)" });

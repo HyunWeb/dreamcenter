@@ -1,4 +1,5 @@
 import { GetAnswer, GetQuestion } from "@/api/postApi";
+import { useTranslation } from "react-i18next";
 import PageHeader from "@/components/common/PageHeader";
 import { AnswerData, QuestionData } from "@/types/forms";
 import React, { useEffect, useState } from "react";
@@ -86,6 +87,7 @@ const LockedBox = styled.div`
 type UnlockedState = { question?: QuestionData; answer?: AnswerData | null };
 
 export default function QuestionDetail() {
+  const { t } = useTranslation();
   const [question, setQuestion] = useState<QuestionData>();
   const [answer, setAnswer] = useState<AnswerData>();
   const [ViewWriteAnswer, setVeiwWriteAnswer] = useState(false);
@@ -134,28 +136,28 @@ export default function QuestionDetail() {
     return (
       <Div>
         <PageHeader
-          title="질문확인"
-          root="질문게시판"
+          title={t("questions.detailTitle")}
+          root={t("questions.pageTitle")}
           root1Url="/questions"
-          root2="질문확인"
+          root2={t("questions.detailTitle")}
         />
         <LockedBox>
           <LockIcon />
-          <h2>비공개 질문입니다</h2>
+          <h2>{t("questions.locked.title")}</h2>
           <p>
-            작성자가 비밀번호를 설정한 질문입니다.
+            {t("questions.locked.line1")}
             <br />
-            비밀번호를 입력하면 질문과 답변을 볼 수 있습니다.
+            {t("questions.locked.line2")}
           </p>
           <div className="LockedButtons">
             <Button
-              name="목록으로"
+              name={t("questions.locked.toList")}
               Bgcolor="grey"
               TitleColor="darkGrey"
               onClick={() => navigate("/questions")}
             />
             <Button
-              name="비밀번호 입력"
+              name={t("questions.locked.enterPassword")}
               Bgcolor="green"
               TitleColor="white"
               onClick={openPasswordModal}
@@ -169,10 +171,10 @@ export default function QuestionDetail() {
   return (
     <Div>
       <PageHeader
-        title="질문확인"
-        root="질문게시판"
+        title={t("questions.detailTitle")}
+        root={t("questions.pageTitle")}
         root1Url="/questions"
-        root2="질문확인"
+        root2={t("questions.detailTitle")}
       />
       <DetailButtons
         ViewWriteAnswer={ViewWriteAnswer}

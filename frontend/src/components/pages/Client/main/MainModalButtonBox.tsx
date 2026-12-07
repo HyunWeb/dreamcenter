@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import Button from "@/components/common/Button";
 import { MainStore, useAlertStore } from "@/store/userStore";
@@ -26,6 +27,7 @@ const StyleButton = styled(Button)`
 `;
 
 export default function MainModalButtonBox() {
+  const { t } = useTranslation();
   const { showAlert } = useAlertStore();
   const {
     isModalOpen,
@@ -45,11 +47,11 @@ export default function MainModalButtonBox() {
 
   const handleSubmit = async () => {
     if (title1.trim() === "" || title2.trim() === "" || message.trim() === "") {
-      showAlert("타이틀1, 타이틀2, 설명을 모두 입력해주세요");
+      showAlert(t("main.requireAll"), "error");
       return;
     }
     if (!MainAbout.image_url) {
-      showAlert("현재 사용하던 이미지가 없습니다. 사진을 저장해주세요 ");
+      showAlert(t("main.noCurrentImage"), "error");
     }
     const formData = new FormData();
     formData.append("title1", title1);
@@ -59,7 +61,7 @@ export default function MainModalButtonBox() {
       formData.append("images", file);
     });
     const res = await PostMainPage(formData);
-    if (res.message) showAlert("데이터가 성공적으로 저장되었습니다.");
+    if (res.message) showAlert(t("common.saved"));
     setIsModalOpen(false);
     setFiles([]);
     setMainAbout(res.updatedData);
@@ -67,13 +69,13 @@ export default function MainModalButtonBox() {
   return (
     <ButtonBox>
       <StyleButton
-        name="취소"
+        name={t("common.cancel")}
         Bgcolor="grey"
         TitleColor="darkGrey"
         onClick={handleCancle}
       />
       <StyleButton
-        name="수정"
+        name={t("common.edit")}
         Bgcolor="green"
         TitleColor="white"
         onClick={handleSubmit}

@@ -1,4 +1,5 @@
 import React, { SetStateAction, useState } from "react";
+import { useTranslation } from "react-i18next";
 import SearchBar from "./SearchBar";
 import ButtonWrap from "./ButtonWrap";
 import { FormData } from "@/types/forms";
@@ -10,12 +11,19 @@ interface MyListSectionProps {
 }
 
 export default function MyListSection({ form, setForm }: MyListSectionProps) {
+  const { t } = useTranslation();
   return (
     <section>
       <ButtonWrap form={form} setForm={setForm} />
       <TableForm<FormData>
         form={form}
-        headers={["선택", "번호", "신청인", "등록일", "확인여부"]}
+        headers={[
+          t("common.select"),
+          t("common.number"),
+          t("reservation.fields.applicant"),
+          t("common.registeredAt"),
+          t("reservation.fields.confirmStatus"),
+        ]}
       >
         {form.map((form, index) => {
           return <TableListItem form={form} key={index} orderNum={index} />;

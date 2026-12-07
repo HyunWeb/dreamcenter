@@ -1,4 +1,5 @@
 import { AnswerData } from "@/types/forms";
+import { useTranslation } from "react-i18next";
 import React from "react";
 import styled from "styled-components";
 
@@ -46,6 +47,7 @@ type Props = {
   answer: AnswerData;
 };
 export default function DetailAnswer({ answer }: Props) {
+  const { t } = useTranslation();
   const dateObj = answer?.createdAt ? new Date(answer.createdAt) : null;
   const year = dateObj ? dateObj.getFullYear() : "";
   const month = dateObj ? String(dateObj.getMonth() + 1).padStart(2, "0") : "";
@@ -53,7 +55,7 @@ export default function DetailAnswer({ answer }: Props) {
   return (
     <ASection>
       <ATitle>
-        <h2 className="Question_title">고객센터 담당자의 답변</h2>
+        <h2 className="Question_title">{t("questions.answerTitle")}</h2>
         <div className="meta-Info">
           <span>admin</span>
           <span>|</span>

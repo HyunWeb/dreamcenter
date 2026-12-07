@@ -5,6 +5,7 @@ import {
   UpdateConfirm,
   UpdateUnConfirm,
 } from "@/api/postApi";
+import { useTranslation } from "react-i18next";
 import { ReservationMyListStore, useAlertStore } from "@/store/userStore";
 import { FormDataTableFormProps, TableFormProps } from "@/types/forms";
 import React, { useEffect } from "react";
@@ -58,6 +59,7 @@ export default function ButtonWrap({
   setForm,
   type,
 }: FormDataTableFormProps) {
+  const { t } = useTranslation();
   const { showAlert } = useAlertStore();
   const { checkedList, setCheckedList } = ReservationMyListStore();
   const { pageCount, setPageCount, currentPage, setCurrentPage } =
@@ -107,8 +109,8 @@ export default function ButtonWrap({
     // setForm(result.result);
     setCurrentPage(1); // 지웠으면 페이지 1로 돌아가기
 
-    if (res?.message === "삭제 성공") {
-      showAlert("예약 내역이 삭제되었습니다.");
+    if (res?.success) {
+      showAlert(t("reservation.deleted"));
       PageCount(1);
     }
   };
@@ -127,7 +129,7 @@ export default function ButtonWrap({
 
     if (confirmedIds.length > 0) {
       const response = await UpdateConfirm(confirmedIds);
-      showAlert("확인 처리 되었습니다.");
+      showAlert(t("reservation.confirmDone"));
     }
   };
 
@@ -145,27 +147,29 @@ export default function ButtonWrap({
 
     if (confirmedIds.length > 0) {
       const response = await UpdateUnConfirm(confirmedIds);
-      showAlert("확인 해제 되었습니다.");
+      showAlert(t("reservation.unconfirmDone"));
     }
   };
 
   return (
     <Div>
       <div className="left-align">
-        <Button onClick={handleChecked}>전체선택</Button>
-        <Button onClick={handleUnChecked}>선택해제</Button>
+        <Button onClick={handleChecked}>{t("common.selectAll")}</Button>
+        <Button onClick={handleUnChecked}>{t("common.unselectAll")}</Button>
       </div>
       <div className="right-align">
         {type === "AdminPage" && (
           <>
-            <ConfirmButton onClick={handleConfirm}>확인완료</ConfirmButton>
-            <Button onClick={handleUnConfirm}>확인해제</Button>
-            <DeleteButton onClick={handleDelete}>삭제</DeleteButton>
+            <ConfirmButton onClick={handleConfirm}>
+              {t("reservation.markConfirmed")}
+            </ConfirmButton>
+            <Button onClick={handleUnConfirm}>{t("reservation.unconfirm")}</Button>
+            <DeleteButton onClick={handleDelete}>{t("common.delete")}</DeleteButton>
           </>
         )}
       </div>
       {type !== "AdminPage" && (
-        <DeleteButton onClick={handleDelete}>삭제</DeleteButton>
+        <DeleteButton onClick={handleDelete}>{t("common.delete")}</DeleteButton>
       )}
     </Div>
   );

@@ -1,0 +1,341 @@
+{
+  "site": {
+    "name": "드림유학원",
+    "logoAlt": "메인 로고"
+  },
+  "common": {
+    "cancel": "취소",
+    "submit": "입력",
+    "confirm": "확인",
+    "edit": "수정",
+    "close": "닫기",
+    "more": "더보기",
+    "imageOverlayAlt": "이미지 오버레이",
+    "register": "등록",
+    "selectFile": "파일을 선택해주세요",
+    "selectFileDot": "파일을 선택해주세요.",
+    "editDone": "수정이 완료되었습니다.",
+    "noData": "데이터가 없습니다.",
+    "saved": "데이터가 성공적으로 저장되었습니다.",
+    "learnMore": "자세히 보기",
+    "enterContent": "내용을 입력해주세요",
+    "noImage": "이미지가 없습니다.",
+    "save": "저장",
+    "saveFailed": "저장에 실패했습니다.",
+    "savedOk": "성공적으로 저장되었습니다.",
+    "editText": "문구 수정",
+    "editInfo": "정보 수정",
+    "back": "뒤로가기",
+    "change": "변경",
+    "deleteDone": "삭제가 완료되었습니다.",
+    "registerDone": "등록이 완료되었습니다.",
+    "contentPlaceholder": "내용을 입력해 주세요",
+    "enterContentDot": "내용을 입력해주세요",
+    "photoLabel": "사진첨부",
+    "writer": "글쓴이",
+    "titleLabel": "제목",
+    "number": "번호",
+    "registeredAt": "등록일",
+    "loading": "불러오는 중…",
+    "selectAll": "전체선택",
+    "unselectAll": "선택해제",
+    "delete": "삭제",
+    "select": "선택",
+    "loginRequired": "로그인 후 이용해주세요",
+    "adminOnly": "관리자만 이용할 수 있는 페이지입니다."
+  },
+  "nav": {
+    "schools": "대학안내",
+    "news": "소식",
+    "questions": "질문게시판",
+    "reservation": "예약상담",
+    "gallery": "갤러리",
+    "location": "오시는길",
+    "adminReservation": "예약관리"
+  },
+  "login": {
+    "honorific": "님",
+    "naverLogout": "네이버 로그아웃",
+    "naverLogin": "네이버 로그인",
+    "failed": "로그인에 실패하였습니다.",
+    "noCode": "로그인에 필요한 url 코드가 없습니다."
+  },
+  "footer": {
+    "defaultTitle": "UZBEKISTAN MEDICAL SCHOOLS",
+    "defaultDescription": "드림 유학원 | 우즈베키스탄 유학 전문 상담 기관\n대표자: 홍길동 | 사업자등록번호: 405-04-98518\n주소: 대구 광역시 수성구 화랑로8길 11-13 성화빌딩 2층\n연락처: 010-1234-5678 | 이메일: uzbekdoctordream@gmail.com\n운영시간: 평일 10:00 - 18:00 (주말/공휴일 휴무)",
+    "updated": "하단 정보가 수정되었습니다.",
+    "editTitle": "정보 수정",
+    "titleLabel": "타이틀",
+    "titlePlaceholder": "페이지 타이틀을 입력해주세요",
+    "descriptionLabel": "상세 설명",
+    "descriptionPlaceholder": "상세 정보를 입력해주세요"
+  },
+  "modal": {
+    "privacyTitle": "개인정보 수집·이용 안내",
+    "myReservationTitle": "나의 예약 내역"
+  },
+  "phone": {
+    "title": "드림유학원 전화번호",
+    "mobileOnly": "전화연결은 모바일에서 가능합니다."
+  },
+  "privateLock": {
+    "wrongPassword": "비밀번호가 일치하지 않습니다.",
+    "title": "비공개 질문입니다.",
+    "descPrefix": "질문 내용을 확인하려면 ",
+    "descStrong": "비밀번호를 입력 해주세요."
+  },
+  "privacy": {
+    "intro": "드림유학원은 상담 예약을 위해 아래와 같이 개인정보를 수집·이용합니다.",
+    "itemsLabel": "수집 항목",
+    "items": "이름, 연락처, 나이, 상담 희망일자 및 시간, 학교명/전공/최종학력, 사진, 추천인, 핵심문의사항",
+    "purposeLabel": "수집 목적",
+    "purpose": "유학 상담 제공, 상담 일정 조율, 지원자 정보 확인 및 맞춤형 안내 제공",
+    "retentionLabel": "보유 및 이용 기간",
+    "retention": "수집일로부터 1년간 보관 후 파기",
+    "refusalLabel": "동의 거부 권리",
+    "refusal": "개인정보 제공을 거부할 수 있으나, 이 경우 상담 서비스 이용이 제한될 수 있습니다."
+  },
+  "seo": {
+    "home": {
+      "title": "우즈베키스탄 의대 유학 전문 | 드림유학원",
+      "description": "우즈베키스탄 의대 유학, 입시상담, 입학절차를 드림유학원에서 안내해드립니다. 해외의대 진학을 고민 중이라면 우즈벡의대 전문 드림유학원에서 상담부터 현지 정착까지 함께합니다."
+    },
+    "about": {
+      "title": "유학원 소개 | 드림유학원",
+      "description": "우즈베키스탄 의대 유학 전문 드림유학원을 소개합니다. 해외의대 중에서도 우즈벡의대 유학 수속 경험과 노하우를 확인하세요."
+    },
+    "office": {
+      "title": "타슈켄트 사무소 안내 | 드림유학원",
+      "description": "우즈베키스탄 타슈켄트 현지 사무소 안내. 드림유학원이 우즈벡 의대 유학생의 현지 정착과 생활을 지원합니다."
+    },
+    "schools": {
+      "title": "우즈베키스탄 의과대학 안내(타슈켄트·사마르칸트·부하라) | 드림유학원",
+      "description": "우즈베키스탄 의대 유학, 타슈켄트의대·사마르칸트의대·부하라의대를 드림유학원이 안내합니다. 한국 보건복지부 인정 의과대학 정보와 신입학·편입학 절차를 확인하세요."
+    },
+    "transfer": {
+      "title": "우즈베키스탄 의대편입 안내 | 드림유학원",
+      "description": "국내외 4년제 대학 졸업(예정)자를 위한 우즈베키스탄 의대편입 안내. 타슈켄트·사마르칸트·안디잔의대 편입 자격과 절차를 드림유학원에서 확인하세요."
+    },
+    "news": {
+      "title": "유학 소식 | 드림유학원",
+      "description": "우즈베키스탄 의대 유학 관련 최신 소식과 입시 정보를 드림유학원이 전해드립니다."
+    },
+    "gallery": {
+      "title": "갤러리 | 드림유학원",
+      "description": "드림유학원과 함께한 우즈베키스탄 의대 유학생들의 생생한 현지 활동 사진을 확인하세요."
+    },
+    "location": {
+      "title": "오시는 길 | 드림유학원",
+      "description": "드림유학원 위치와 상담 예약 방법을 안내합니다. 우즈베키스탄 의대 유학 상담은 사전 예약 후 방문해주세요."
+    },
+    "questions": {
+      "title": "유학 상담 질문게시판 | 드림유학원",
+      "description": "우즈베키스탄 의대 유학 관련 궁금한 점을 드림유학원 질문게시판에서 확인하고 상담받으세요."
+    },
+    "reservation": {
+      "title": "무료 상담 예약 | 드림유학원",
+      "description": "우즈베키스탄 의대 유학 상담을 예약하세요. 드림유학원이 입시상담부터 입학절차까지 안내해드립니다."
+    },
+    "adminReservation": {
+      "title": "예약관리 | 드림유학원",
+      "description": "관리자 전용 예약 관리 페이지입니다."
+    }
+  },
+  "main": {
+    "heroEditTitle": "타이틀 수정",
+    "title1Label": "타이틀1",
+    "title2Label": "타이틀2",
+    "descriptionLabel": "설명",
+    "contentPlaceholder": "내용을 입력해 주세요",
+    "photoLabel": "사진첨부",
+    "keepImageNote": "※ 이미지 미첨부 시 이전 이미지가 적용됩니다.",
+    "requireAll": "타이틀1, 타이틀2, 설명을 모두 입력해주세요",
+    "noCurrentImage": "현재 사용하던 이미지가 없습니다. 사진을 저장해주세요 ",
+    "subTitlePlaceholder": "서브 타이틀을 입력해주세요",
+    "mainTitlePlaceholder": "메인 타이틀을 입력해주세요",
+    "defaultTitle": "우즈베키스탄 의대 유학 전문 드림유학원",
+    "defaultSubTitle": "드림유학원, 당신의 글로벌 미래를 응원합니다.",
+    "defaultContent": "2020 ~ 2025 우즈베키스탄 의대 전체 수속 학생수 1위",
+    "galleryTitle": "드림유학원 갤러리",
+    "galleryImageAlt": "갤러리 이미지",
+    "newsTitle": "한눈에 보는 드림센터 소식",
+    "goToBlog": "블로그 바로가기",
+    "officeTitle": "타슈켄트 사무소",
+    "officeDescLine1": "우즈베키스탄 현지에서 직접 관리하며,",
+    "officeDescLine2": " 학생 여러분의 유학 생활을 든든하게 돕겠습니다.",
+    "officePhotoAlt": "타슈켄트 사무소 사진"
+  },
+  "about": {
+    "pageTitle": "드림유학원",
+    "officePageTitle": "타슈켄트 사무소"
+  },
+  "contentEdit": {
+    "imageRegister": "이미지 등록",
+    "imageList": "이미지 목록",
+    "photoAlt": "유학원 사진",
+    "imageAlt": "유학원 이미지",
+    "editImage": "이미지 수정",
+    "previewAlt": "미리보기 사진",
+    "uploadDone": "이미지 업로드가 완료되었습니다.",
+    "editContent": "내용 수정",
+    "write": "작성하기",
+    "preview": "미리보기"
+  },
+  "schools": {
+    "pageTitle": "대학안내",
+    "tashkent": "타슈켄트",
+    "samarkand": "사마르칸트",
+    "bukhara": "부하라",
+    "cta": "무료 입학 상담 예약하기",
+    "editTitle": "대학안내 문구 수정",
+    "introLabel": "상단 소개",
+    "hintIntro": "💡 검색노출 유지 권장 키워드: 우즈베키스탄 의대, 우즈벡의대, 해외의대",
+    "hintTashkent": "💡 검색노출 유지 권장 키워드: 타슈켄트의대",
+    "hintSamarkand": "💡 검색노출 유지 권장 키워드: 사마르칸트의대",
+    "hintBukhara": "💡 검색노출 유지 권장 키워드: 부하라의대"
+  },
+  "transfer": {
+    "pageTitle": "편입안내",
+    "targetTitle": "의대편입 대상 및 대학",
+    "processTitle": "편입 절차",
+    "mouTitle": "공식 MOU 체결 유학원을 확인하세요",
+    "cta": "편입 상담 예약하기",
+    "editTitle": "편입안내 문구 수정",
+    "introLabel": "상단 소개",
+    "hintIntro": "💡 검색노출 유지 권장 키워드: 의대편입",
+    "targetLabel": "편입 대상 및 대학",
+    "hintTarget": "💡 검색노출 유지 권장 키워드: 의대편입, 타슈켄트의대, 사마르칸트의대, 안디잔의대",
+    "processLabel": "편입 절차",
+    "processHint": "한 줄에 한 단계씩 입력하세요. 줄바꿈마다 목록 항목으로 표시됩니다.",
+    "processNoteLabel": "절차 하단 안내",
+    "mouLabel": "MOU 안내",
+    "contactLabel": "문의 안내"
+  },
+  "news": {
+    "pageTitle": "소식",
+    "syncDone": "블로그 동기화가 완료되었습니다.",
+    "syncButton": "블로그 동기화",
+    "source": "네이버 블로그",
+    "syncFailed": "블로그 소식을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    "loadFailed": "블로그 소식을 불러오지 못했습니다."
+  },
+  "gallery": {
+    "pageTitle": "갤러리",
+    "editImage": "이미지 수정",
+    "imageAlt": "드림 유학원 관련 이미지"
+  },
+  "location": {
+    "pageTitle": "오시는 길",
+    "defaultAddress": "대구 광역시 수성구 화랑로 8길 11-13 성화빌딩 2층",
+    "reserveNotice": "※ 유학원 방문 상담은 꼭 사전에 예약하셔야 됩니다.",
+    "address": "주소",
+    "phone": "전화번호",
+    "hours": "이용시간",
+    "goReservation": "예약 상담 바로가기",
+    "go": "바로가기",
+    "addressPlaceholder": "주소를 입력해 주세요",
+    "mainPhone": "메인 전화번호",
+    "mainPhonePlaceholder": "메인 전화번호를 입력해주세요",
+    "mainPhoneNote": "※ 메인 전화번호가 단축버튼에 반영됩니다.",
+    "subPhone": "서브 전화번호",
+    "subPhonePlaceholder": "서브 전화번호를 입력해주세요",
+    "requireMainPhone": "메인 전화번호를 입력해주세요",
+    "invalidAddress": "주소가 유효하지 않습니다.",
+    "addressNotFound": "주소를 찾을 수 없습니다.",
+    "days": {
+      "weekdays": "평일",
+      "weekends": "주말",
+      "everyday": "연중무휴"
+    }
+  },
+  "questions": {
+    "pageTitle": "질문게시판",
+    "detailTitle": "질문확인",
+    "writeTitle": "질문 등록",
+    "answered": "답변완료",
+    "waiting": "답변대기",
+    "privateRow": "[비공개 질문입니다]",
+    "answerStatus": "답변여부",
+    "write": "글쓰기",
+    "answerTitle": "고객센터 담당자의 답변",
+    "cancelInput": "입력취소",
+    "editAnswer": "답변수정",
+    "addAnswer": "답변달기",
+    "deleteQuestion": "질문삭제",
+    "imageAlt": "질문 등록 이미지",
+    "passwordPlaceholder": "4자리 숫자를 입력해주세요",
+    "titlePlaceholder": "제목을 입력해주세요",
+    "requireTitleMessage": "제목과 질문사항을 모두 입력해주세요",
+    "requirePassword": "비공개 비밀번호 4자리를 모두 입력해주세요",
+    "noSearchResult": "검색 결과가 존재하지 않습니다.",
+    "searchPlaceholder": "검색어를 입력하세요",
+    "answerClosed": "입력창이 닫힙니다.",
+    "answerSaved": "답변이 등록되었습니다.",
+    "writeAnswer": "답변 작성",
+    "answerLabel": "답변사항",
+    "messageLabel": "질문사항",
+    "setPrivate": "비공개로 설정",
+    "password": "비밀번호",
+    "locked": {
+      "title": "비공개 질문입니다",
+      "line1": "작성자가 비밀번호를 설정한 질문입니다.",
+      "line2": "비밀번호를 입력하면 질문과 답변을 볼 수 있습니다.",
+      "toList": "목록으로",
+      "enterPassword": "비밀번호 입력"
+    }
+  },
+  "reservation": {
+    "pageTitle": "예약상담",
+    "myListTitle": "나의 문의/신청내역",
+    "adminTitle": "예약관리",
+    "fields": {
+      "name": "이름",
+      "phone": "연락처",
+      "date": "상담날짜",
+      "dateTime": "상담 일시",
+      "age": "나이",
+      "school": "학교명/전공/최종학력",
+      "schoolShort": "학교/전공/학력",
+      "schoolAdmin": "최종학력/학교명/전공",
+      "admission": "신입학/편입학",
+      "recommender": "추천인",
+      "message": "핵심문의사항",
+      "photo": "사진첨부",
+      "agreePrivacy": "개인정보 수집 동의",
+      "applicant": "신청인",
+      "confirmStatus": "확인여부"
+    },
+    "admission": {
+      "select": "지원전공 선택",
+      "new": "신입학",
+      "transfer": "편입학"
+    },
+    "requiredMissing": "필수 항목을 입력해주세요: {{fields}}",
+    "descLine1": "모든 상담은 아래 예약을 한 경우에만 진행이 가능합니다. ",
+    "descLine2": "정확하지 않거나 성실하지 않은 답변은 상담이 어려울 수있습니다. 감사합니다.",
+    "transferNote": "※ 편입 문의는 uzbekdoctordream@gmail.com 으로 성적 증명서 보내주세요",
+    "agreePrivacy": "개인정보 수집에 동의합니다.",
+    "viewPrivacy": "내용 보기",
+    "agePlaceholder": "만 나이를 입력해주세요",
+    "timeSelect": "시간 선택",
+    "noFiles": "선택된 파일이 존재하지 않습니다.",
+    "namePlaceholder": "홍길동",
+    "schoolPlaceholder": "ex) 한국대학교 경영학과 재학중",
+    "confirmed": "확인완료",
+    "unconfirmed": "미확인",
+    "unconfirm": "확인해제",
+    "cancelConfirm": "확인취소",
+    "toList": "목록보기",
+    "deleted": "예약 내역이 삭제되었습니다.",
+    "confirmDone": "확인 처리 되었습니다.",
+    "unconfirmDone": "확인 해제 되었습니다.",
+    "toggled": "확인 전환 처리되었습니다.",
+    "notFound": "예약 내역을 찾을 수 없습니다.",
+    "statusConfirmed": "✓ 상담 확인 완료",
+    "statusWaiting": "상담 확인 대기 중",
+    "attachmentAlt": "예약상담 첨부 이미지",
+    "submitted": "예약 상담이 등록되었습니다.",
+    "submitFailed": "예약 신청에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    "markConfirmed": "확인완료"
+  }
+}

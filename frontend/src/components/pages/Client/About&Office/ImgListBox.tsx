@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import ImgMovBtn from "./ImgMovBtn";
 import { ImgPreviewStore } from "@/store/userStore";
@@ -65,6 +66,7 @@ const ImgListItem = styled.li<{ $imgLeng: number }>`
   }
 `;
 export default function ImgListBox() {
+  const { t } = useTranslation();
   // const [imgLength, setImgLength] = useState<number>(0);
   const ulRef = useRef<HTMLUListElement>(null);
 
@@ -135,7 +137,7 @@ export default function ImgListBox() {
                 }
                 className={indexNum === index ? "selected" : "deSelected"}
               >
-                <img src={item.image_url} alt="유학원 사진" />
+                <img src={item.image_url} alt={t("contentEdit.photoAlt")} />
               </ImgListItem>
             ))
           ) : (

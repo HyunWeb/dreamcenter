@@ -1,4 +1,5 @@
 import { UseModalStore } from "@/store/userStore";
+import { useTranslation } from "react-i18next";
 import React from "react";
 import styled from "styled-components";
 
@@ -59,6 +60,7 @@ const CancleButton = styled.button`
 `;
 
 export default function ImageOverlay() {
+  const { t } = useTranslation();
   const { ImageSrc, setImageModal } = UseModalStore();
   return (
     <Div onClick={() => setImageModal(false)}>
@@ -74,7 +76,7 @@ export default function ImageOverlay() {
           <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
         </svg>
       </CancleButton>
-      <img src={ImageSrc} alt="이미지 오버레이" />
+      <img src={ImageSrc} alt={t("common.imageOverlayAlt")} />
     </Div>
   );
 }

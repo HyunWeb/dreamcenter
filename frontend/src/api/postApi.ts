@@ -5,6 +5,7 @@ import {
 } from "@/types/forms";
 import axios from "axios";
 import { useAlertStore } from "@/store/userStore";
+import i18n from "@/i18n";
 
 const API = axios.create({
   baseURL: process.env.REACT_APP_API_URL,
@@ -22,7 +23,7 @@ API.interceptors.response.use(
   (error) => {
     const data = error?.response?.data;
     if (data && AUTH_ERROR_CODES.includes(data.code)) {
-      useAlertStore.getState().showAlert(data.message);
+      useAlertStore.getState().showAlert(data.message, "error");
     }
     return Promise.reject(error);
   }
@@ -85,12 +86,18 @@ export const postUpload = async (formData: FormData) => {
   }
 };
 
+// 실패하면 { message: [], error }를 돌려준다. (화면이 빈 목록으로 그려지게)
 export const getNews = async () => {
   try {
     const response = await API.get(`/api/rss`);
     return response.data;
-  } catch (err) {
+  } catch (err: any) {
     console.error("뉴스 받아오기 실패", err);
+    return {
+      message: [],
+      error:
+        err?.response?.data?.error || i18n.t("news.loadFailed"),
+    };
   }
 };
 

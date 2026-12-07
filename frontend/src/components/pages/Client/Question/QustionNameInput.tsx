@@ -1,4 +1,5 @@
 import { QuestionWritePageStore } from "@/store/userStore";
+import { useTranslation } from "react-i18next";
 import React from "react";
 import styled from "styled-components";
 
@@ -11,6 +12,7 @@ const SingleInput = styled.input`
 `;
 
 export default function QustionNameInput() {
+  const { t } = useTranslation();
   const { title, setTitle } = QuestionWritePageStore();
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setTitle(e.target.value);
@@ -20,7 +22,7 @@ export default function QustionNameInput() {
       type="text"
       id="Title"
       name="Title"
-      placeholder="제목을 입력해주세요"
+      placeholder={t("questions.titlePlaceholder")}
       required
       value={title}
       onChange={handleChange}

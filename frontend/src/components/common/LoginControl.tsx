@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { postLogout } from "../../api/postApi";
 import { useUserStore } from "../../store/userStore";
 import styled from "styled-components";
@@ -57,6 +58,7 @@ const LoginWrap = styled.div`
 `;
 
 export default function LoginControl() {
+  const { t } = useTranslation();
   // const NAVER_CLIENT_ID = ;
   // const REDIRECT_URI = "http://localhost:3000/naver/callback"; // 네가 등록한 Callback URL
   const { isLogin, setIsLogin, userName } = useUserStore();
@@ -92,7 +94,8 @@ export default function LoginControl() {
       {isLogin ? (
         <LoginWrap>
           <div>
-            <span>{userName}</span>님
+            <span>{userName}</span>
+            {t("login.honorific")}
           </div>
           <Button onClick={naverLogOutUrl}>
             <svg
@@ -112,7 +115,7 @@ export default function LoginControl() {
                 d="M.146 8.354a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L1.707 7.5H10.5a.5.5 0 0 1 0 1H1.707l2.147 2.146a.5.5 0 0 1-.708.708z"
               />
             </svg>
-            네이버 로그아웃
+            {t("login.naverLogout")}
           </Button>
         </LoginWrap>
       ) : (
@@ -134,7 +137,7 @@ export default function LoginControl() {
               d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"
             />
           </svg>
-          네이버 로그인
+          {t("login.naverLogin")}
         </Button>
       )}
     </Div>

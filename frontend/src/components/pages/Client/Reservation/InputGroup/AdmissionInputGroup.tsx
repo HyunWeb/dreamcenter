@@ -1,4 +1,5 @@
 import { ReservationInputStore } from "@/store/userStore";
+import { useTranslation } from "react-i18next";
 import React from "react";
 import styled from "styled-components";
 
@@ -12,6 +13,7 @@ const StyledSelect = styled.select`
 `;
 
 export default function AdmissionInputGroup() {
+  const { t } = useTranslation();
   const { admission, setAdmission } = ReservationInputStore();
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setAdmission(e.target.value);
@@ -25,9 +27,13 @@ export default function AdmissionInputGroup() {
         value={admission}
         onChange={handleChange}
       >
-        <option value="">지원전공 선택</option>
-        <option value="신입학">신입학</option>
-        <option value="편입학">편입학</option>
+        <option value="">{t("reservation.admission.select")}</option>
+        <option value={t("reservation.admission.new")}>
+          {t("reservation.admission.new")}
+        </option>
+        <option value={t("reservation.admission.transfer")}>
+          {t("reservation.admission.transfer")}
+        </option>
       </StyledSelect>
     </>
   );

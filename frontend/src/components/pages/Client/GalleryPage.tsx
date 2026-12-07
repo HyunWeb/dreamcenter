@@ -1,4 +1,5 @@
 import Button from "@/components/common/Button";
+import { useTranslation } from "react-i18next";
 import PageHeader from "@/components/common/PageHeader";
 import Masonry from "react-masonry-css";
 import { UseModalStore, useUserStore } from "@/store/userStore";
@@ -50,6 +51,7 @@ const ButtonWrap = styled.div`
 `;
 
 export default function GalleryPage() {
+  const { t } = useTranslation();
   const { isModalOpen, setIsModalOpen, setImageModal, setImageSrc } =
     UseModalStore();
   const [form, setForm] = useState<GallerySlide[]>([]);
@@ -94,15 +96,15 @@ export default function GalleryPage() {
   return (
     <Div>
       <SeoHead
-        title="갤러리 | 드림유학원"
-        description="드림유학원과 함께한 우즈베키스탄 의대 유학생들의 생생한 현지 활동 사진을 확인하세요."
+        title={t("seo.gallery.title")}
+        description={t("seo.gallery.description")}
         path="/gallery"
       />
-      <PageHeader title="갤러리" root="갤러리" />
+      <PageHeader title={t("gallery.pageTitle")} root={t("gallery.pageTitle")} />
       {role === "admin" && (
         <ButtonWrap>
           <Button
-            name="이미지 수정"
+            name={t("gallery.editImage")}
             Bgcolor="green"
             TitleColor="white"
             onClick={handleModalOpen}
@@ -119,7 +121,7 @@ export default function GalleryPage() {
           <img
             key={img.id ?? index}
             src={img.image_url}
-            alt="드림 유학원 관련 이미지"
+            alt={t("gallery.imageAlt")}
             loading="lazy"
             onLoad={(e) => e.currentTarget.classList.add("loaded")}
             onClick={() => handleOverlay(img.image_url)}

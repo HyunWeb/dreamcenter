@@ -1,4 +1,5 @@
 import PageHeader from "@/components/common/PageHeader";
+import { useTranslation } from "react-i18next";
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import TableForm from "./Reservation/TableForm";
@@ -36,6 +37,7 @@ const TableDiv = styled.div`
 `;
 
 export default function QuestionsPage() {
+  const { t } = useTranslation();
   const { isLogin } = useUserStore();
   const { viewModal } = ControlModalStore();
   const [form, setForm] = useState<QuestionData[]>([]);
@@ -49,16 +51,25 @@ export default function QuestionsPage() {
   return (
     <Div>
       <SeoHead
-        title="유학 상담 질문게시판 | 드림유학원"
-        description="우즈베키스탄 의대 유학 관련 궁금한 점을 드림유학원 질문게시판에서 확인하고 상담받으세요."
+        title={t("seo.questions.title")}
+        description={t("seo.questions.description")}
         path="/questions"
       />
-      <PageHeader title="질문게시판" root="질문게시판" />
+      <PageHeader
+        title={t("questions.pageTitle")}
+        root={t("questions.pageTitle")}
+      />
       <Search setForm={setForm} />
       <TableDiv>
         <TableForm<QuestionData>
           form={form}
-          headers={["번호", "제목", "글쓴이", "등록일", "답변여부"]}
+          headers={[
+            t("common.number"),
+            t("common.titleLabel"),
+            t("common.writer"),
+            t("common.registeredAt"),
+            t("questions.answerStatus"),
+          ]}
         >
           {form.map((form, index) => {
             return <QTableLIstItems form={form} key={index} orderNum={index} />;
@@ -67,7 +78,7 @@ export default function QuestionsPage() {
       </TableDiv>
       <ButtonWrap>
         <Link to={`/questions/write`}>
-          <Button name="글쓰기" Bgcolor="green" TitleColor="white" />
+          <Button name={t("questions.write")} Bgcolor="green" TitleColor="white" />
         </Link>
       </ButtonWrap>
 

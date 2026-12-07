@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import FormRow from "../Reservation/InputGroup/FormRow";
 import { MapStore } from "@/store/userStore";
@@ -88,6 +89,7 @@ const SingleInput = styled.input`
 `;
 
 export default function LocationModal() {
+  const { t } = useTranslation();
   const {
     address,
     setAddress,
@@ -122,11 +124,11 @@ export default function LocationModal() {
 
   return (
     <Div>
-      <h2 className="Section-title">정보 수정</h2>
+      <h2 className="Section-title">{t("common.editInfo")}</h2>
       <Section>
         <FormRow
           htmlFor="address"
-          label="주소"
+          label={t("location.address")}
           required={true}
           NeedWrapper={false}
         >
@@ -137,12 +139,12 @@ export default function LocationModal() {
             }
             name="address"
             id="address"
-            placeholder="주소를 입력해 주세요"
+            placeholder={t("location.addressPlaceholder")}
           />
         </FormRow>
         <FormRow
           htmlFor="phone1"
-          label="메인 전화번호"
+          label={t("location.mainPhone")}
           required={true}
           NeedWrapper={false}
         >
@@ -151,20 +153,20 @@ export default function LocationModal() {
               type="text"
               id="phone1"
               name="phone1"
-              placeholder="메인 전화번호를 입력해주세요"
+              placeholder={t("location.mainPhonePlaceholder")}
               required
               value={phone1}
               onChange={handleMainChange}
             />
             <span className="Info">
-              ※ 메인 전화번호가 단축버튼에 반영됩니다.
+              {t("location.mainPhoneNote")}
             </span>
           </FlexBox>
         </FormRow>
 
         <FormRow
           htmlFor="phone2"
-          label="서브 전화번호"
+          label={t("location.subPhone")}
           required={false}
           NeedWrapper={false}
         >
@@ -172,14 +174,14 @@ export default function LocationModal() {
             type="text"
             id="phone2"
             name="phone2"
-            placeholder="서브 전화번호를 입력해주세요"
+            placeholder={t("location.subPhonePlaceholder")}
             value={phone2}
             onChange={handleSubChange}
           />
         </FormRow>
         <FormRow
           htmlFor="runtime"
-          label="이용시간"
+          label={t("location.hours")}
           required={true}
           NeedWrapper={false}
         >

@@ -1,4 +1,5 @@
 import { PostLocation } from "@/api/postApi";
+import { useTranslation } from "react-i18next";
 import Button from "@/components/common/Button";
 import { MapStore, useAlertStore } from "@/store/userStore";
 import React from "react";
@@ -26,6 +27,7 @@ const StyleButton = styled(Button)`
 `;
 
 export default function LocationButtonBox() {
+  const { t } = useTranslation();
   const { showAlert } = useAlertStore();
   const {
     setIsModalOpen,
@@ -58,13 +60,13 @@ export default function LocationButtonBox() {
     };
     try {
       if (!phone1.length) {
-        showAlert("메인 전화번호를 입력해주세요");
+        showAlert(t("location.requireMainPhone"), "error");
         return;
       }
       const result = await geocode(address);
       const res = await PostLocation(data);
       if (res.message) {
-        showAlert("성공적으로 저장되었습니다.");
+        showAlert(t("common.savedOk"));
         setIsModalOpen(false);
         setEditAdress(address);
         setEditPhone1(phone1);
@@ -74,19 +76,19 @@ export default function LocationButtonBox() {
         setEditEndTime(endTime);
       }
     } catch (err) {
-      showAlert("주소가 유효하지 않습니다.");
+      showAlert(t("location.invalidAddress"), "error");
     }
   };
   return (
     <ButtonBox>
       <StyleButton
-        name="취소"
+        name={t("common.cancel")}
         Bgcolor="grey"
         TitleColor="darkGrey"
         onClick={handleCancle}
       />
       <StyleButton
-        name="수정"
+        name={t("common.edit")}
         Bgcolor="green"
         TitleColor="white"
         onClick={handleSubmit}

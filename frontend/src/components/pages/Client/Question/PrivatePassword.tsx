@@ -1,4 +1,5 @@
 import { QuestionWritePageStore } from "@/store/userStore";
+import { useTranslation } from "react-i18next";
 import React from "react";
 import styled from "styled-components";
 
@@ -17,6 +18,7 @@ const Input = styled.input`
 `;
 
 export default function PrivatePassword() {
+  const { t } = useTranslation();
   const { privatePassword, setPrivatePassword } = QuestionWritePageStore();
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setPrivatePassword(e.target.value);
@@ -26,7 +28,7 @@ export default function PrivatePassword() {
       type="password"
       id="PrivatePassword"
       name="PrivatePassword"
-      placeholder="4자리 숫자를 입력해주세요"
+      placeholder={t("questions.passwordPlaceholder")}
       maxLength={4}
       onChange={handleChange}
       value={privatePassword ? privatePassword : ""}

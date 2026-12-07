@@ -1,4 +1,5 @@
 import { QuestionData } from "@/types/forms";
+import { useTranslation } from "react-i18next";
 import React from "react";
 import styled from "styled-components";
 
@@ -70,6 +71,7 @@ type Props = {
 };
 
 export default function DetailQuestion({ question }: Props) {
+  const { t } = useTranslation();
   const dateObj = question?.createdAt ? new Date(question.createdAt) : null;
   const year = dateObj ? dateObj.getFullYear() : "";
   const month = dateObj ? String(dateObj.getMonth() + 1).padStart(2, "0") : "";
@@ -88,7 +90,7 @@ export default function DetailQuestion({ question }: Props) {
       {question?.file?.length ? (
         <QImage>
           {question.file.map((item, index) => {
-            return <img src={item} alt="질문 등록 이미지" key={index} />;
+            return <img src={item} alt={t("questions.imageAlt")} key={index} />;
           })}
         </QImage>
       ) : (

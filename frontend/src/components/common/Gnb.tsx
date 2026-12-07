@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, NavLink } from "react-router-dom";
 import styled from "styled-components";
 import LoginControl from "./LoginControl";
@@ -65,17 +66,18 @@ const Ul = styled.ul`
 `;
 
 export default function Gnb() {
+  const { t } = useTranslation();
   const { role } = useUserStore();
   const { isMenuOpen, setIsMenuOpen } = UseModalStore();
   const navItems = [
     { to: "/", label: "Home" },
     { to: "about", label: "About" },
-    { to: "schools", label: "대학안내" },
-    { to: "news", label: "소식" },
-    { to: "questions", label: "질문게시판" },
-    { to: "reservation", label: "예약상담" },
-    { to: "gallery", label: "갤러리" },
-    { to: "location", label: "오시는길" },
+    { to: "schools", label: t("nav.schools") },
+    { to: "news", label: t("nav.news") },
+    { to: "questions", label: t("nav.questions") },
+    { to: "reservation", label: t("nav.reservation") },
+    { to: "gallery", label: t("nav.gallery") },
+    { to: "location", label: t("nav.location") },
     // { to: "adminReservation", label: "예약관리" },
   ];
 
@@ -112,7 +114,7 @@ export default function Gnb() {
         ))}
         {role === "admin" && (
           <li onClick={handleMenu}>
-            <NavLink to="adminReservation">예약관리</NavLink>
+            <NavLink to="adminReservation">{t("nav.adminReservation")}</NavLink>
           </li>
         )}
       </Ul>

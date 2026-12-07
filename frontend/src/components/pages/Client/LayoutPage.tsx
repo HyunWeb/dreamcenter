@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import Gnb from "../../common/Gnb";
 import styled from "styled-components";
@@ -64,6 +65,7 @@ const Logo = styled.img`
   }
 `;
 export default function LayoutPage() {
+  const { t } = useTranslation();
   const { viewModal, type, setViewModal } = ControlModalStore();
   const { ImageModal, setImageModal, setImageSrc } = UseModalStore();
   const location = useLocation();
@@ -78,7 +80,7 @@ export default function LayoutPage() {
       <Header>
         <LogoDiv>
           <Link to="/">
-            <Logo src="/logo.png" alt="메인 로고" />
+            <Logo src="/logo.png" alt={t("site.logoAlt")} />
           </Link>
         </LogoDiv>
         <Gnb />

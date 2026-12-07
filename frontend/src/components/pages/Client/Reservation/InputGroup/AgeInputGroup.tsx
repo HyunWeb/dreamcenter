@@ -1,4 +1,5 @@
 import { ReservationInputStore } from "@/store/userStore";
+import { useTranslation } from "react-i18next";
 import React from "react";
 import styled from "styled-components";
 
@@ -11,6 +12,7 @@ const SingleInput = styled.input`
 `;
 
 export default function AgeInputGroup() {
+  const { t } = useTranslation();
   const { age, setAge } = ReservationInputStore();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -23,7 +25,7 @@ export default function AgeInputGroup() {
         id="age"
         name="age"
         max={90}
-        placeholder="만 나이를 입력해주세요"
+        placeholder={t("reservation.agePlaceholder")}
         value={age}
         required
         onChange={handleChange}

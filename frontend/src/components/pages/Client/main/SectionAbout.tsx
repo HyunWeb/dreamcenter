@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import { MainStore, useUserStore } from "@/store/userStore";
@@ -145,6 +146,7 @@ const readCache = () => {
 };
 
 export default function SectionAbout() {
+  const { t } = useTranslation();
   const { setIsModalOpen, MainAbout, setMainAbout } = MainStore();
   const { role } = useUserStore();
   // 서버(또는 캐시) 데이터를 받았는지. 받기 전에는 기본 문구·사진을 보여주지 않는다.
@@ -222,16 +224,14 @@ export default function SectionAbout() {
         </button>
       )}
       <Content $visible={dataReady}>
-        <h1>{MainAbout?.title_main || "우즈베키스탄 의대 유학 전문 드림유학원"}</h1>
+        <h1>{MainAbout?.title_main || t("main.defaultTitle")}</h1>
         <h2>
-          {MainAbout?.title_sub ||
-            "드림유학원, 당신의 글로벌 미래를 응원합니다."}
+          {MainAbout?.title_sub || t("main.defaultSubTitle")}
         </h2>
         <Paragraph>
-          {MainAbout?.content ||
-            "2020 ~ 2025 우즈베키스탄 의대 전체 수속 학생수 1위"}
+          {MainAbout?.content || t("main.defaultContent")}
         </Paragraph>
-        <Link to="/about">자세히 보기</Link>
+        <Link to="/about">{t("common.learnMore")}</Link>
       </Content>
     </AboutSection>
   );
