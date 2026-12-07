@@ -49,9 +49,13 @@ const Ul = styled.ul`
     font-size: 20px;
     font-weight: 600;
     display: inline-block;
-    padding: 20px 0;
+    /* 오른쪽 16px은 항목 이름이 길어도(외국어) 값과 붙지 않게 하는 간격 */
+    padding: 20px 16px 20px 0;
+    box-sizing: border-box;
     min-width: 240px;
+    max-width: 50%; /* 더 길면 이 너비에서 줄바꿈 */
     flex-shrink: 0;
+    word-break: keep-all;
   }
 
   span {

@@ -18,11 +18,15 @@ const Div = styled.div`
     font-weight: 700;
     margin: 14px 0;
   }
+  /* 안내 문장 + 굵은 부분은 화면 크기와 언어에 상관없이 두 줄로 나눈다 */
   p {
     font-size: 17px;
     font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
     margin-bottom: 35px;
     span {
+      display: block;
       font-weight: 700;
     }
   }
@@ -31,10 +35,7 @@ const Div = styled.div`
       font-size: 20px;
     }
     p {
-      gap: 5px;
       font-size: 15px;
-      display: flex;
-      flex-direction: column;
     }
   }
 `;
