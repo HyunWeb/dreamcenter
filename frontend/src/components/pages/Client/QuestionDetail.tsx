@@ -2,7 +2,7 @@ import { GetAnswer, GetQuestion } from "@/api/postApi";
 import PageHeader from "@/components/common/PageHeader";
 import { AnswerData, QuestionData } from "@/types/forms";
 import React, { useEffect, useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import styled from "styled-components";
 
 import DetailQuestion from "./Question/DetailQuestion";
@@ -11,6 +11,7 @@ import DetailAnswer from "./Question/DetailAnswer";
 import WriteAnswer from "./Question/WriteAnswer";
 import { ControlModalStore } from "@/store/userStore";
 import Button from "@/components/common/Button";
+import LockIcon from "@/components/common/LockIcon";
 
 const Div = styled.div`
   margin-bottom: 170px;
@@ -30,20 +31,55 @@ const Div = styled.div`
 `;
 
 const LockedBox = styled.div`
+  max-width: 520px;
+  margin: 80px auto 0;
+  padding: 56px 32px 48px;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  background-color: #fafafa;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
-  padding: 80px 0;
-  font-size: 17px;
+  text-align: center;
+
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 20px 0 12px;
+  }
+  p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #666666;
+    word-break: keep-all;
+  }
   .LockedButtons {
     display: flex;
-    gap: 16px;
-    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .LockedButtons button {
+    padding: 13px 32px;
+    font-size: 16px;
+    border-radius: 8px;
   }
   @media (max-width: 1024px) {
-    padding: 50px 0;
-    font-size: 15px;
+    margin-top: 40px;
+    padding: 40px 20px 32px;
+    h2 {
+      font-size: 19px;
+    }
+    p {
+      font-size: 14px;
+    }
+    .LockedButtons {
+      width: 100%;
+    }
+    .LockedButtons button {
+      flex: 1;
+      padding: 12px 0;
+      font-size: 15px;
+    }
   }
 `;
 
@@ -55,6 +91,7 @@ export default function QuestionDetail() {
   const [ViewWriteAnswer, setVeiwWriteAnswer] = useState(false);
   const { id } = useParams<{ id: string }>();
   const location = useLocation();
+  const navigate = useNavigate();
   const { setViewModal, setPostId, setType } = ControlModalStore();
   // 비밀번호 확인이 필요한 비공개 글이면 true
   const [locked, setLocked] = useState(false);
@@ -103,15 +140,26 @@ export default function QuestionDetail() {
           root2="질문확인"
         />
         <LockedBox>
-          <p>비공개 질문입니다. 비밀번호를 입력해야 볼 수 있습니다.</p>
+          <LockIcon />
+          <h2>비공개 질문입니다</h2>
+          <p>
+            작성자가 비밀번호를 설정한 질문입니다.
+            <br />
+            비밀번호를 입력하면 질문과 답변을 볼 수 있습니다.
+          </p>
           <div className="LockedButtons">
+            <Button
+              name="목록으로"
+              Bgcolor="grey"
+              TitleColor="darkGrey"
+              onClick={() => navigate("/questions")}
+            />
             <Button
               name="비밀번호 입력"
               Bgcolor="green"
               TitleColor="white"
               onClick={openPasswordModal}
             />
-            <Link to="/questions">목록으로</Link>
           </div>
         </LockedBox>
       </Div>
