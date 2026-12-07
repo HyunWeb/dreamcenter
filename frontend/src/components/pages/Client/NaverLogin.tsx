@@ -32,10 +32,10 @@ export default function NaverLogin() {
         })
         .catch((error) => {
           console.error("로그인 실패", error);
-          showAlert(t("login.failed"));
+          showAlert(t("login.failed"), "error");
         });
     } else {
-      showAlert(t("login.noCode"));
+      showAlert(t("login.noCode"), "error");
     }
   }, [code]);
   return null;

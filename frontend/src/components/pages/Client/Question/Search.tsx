@@ -96,7 +96,7 @@ export default function Search({ setForm }: MyListSectionProps) {
         setSearchData(res.result); // 검색 결과 담아두기
         setForm(sliced); // 실질적인 리스트 렌더링
       } else if (res.result.length === 0) {
-        showAlert(t("questions.noSearchResult"));
+        showAlert(t("questions.noSearchResult"), "info");
         return;
       }
     }

@@ -72,7 +72,7 @@ export default function EditModal() {
         response = await GetGalleryImages();
       }
       if (!response) {
-        showAlert(t("common.noData"));
+        showAlert(t("common.noData"), "error");
         return;
       }
       setExistingImages(response.slides);

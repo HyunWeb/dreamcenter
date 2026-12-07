@@ -81,7 +81,7 @@ export default function TransferEditModal() {
       showAlert(t("common.editDone"));
       setIsModalOpen(false);
     } else {
-      showAlert(t("common.saveFailed"));
+      showAlert(t("common.saveFailed"), "error");
     }
   };
 

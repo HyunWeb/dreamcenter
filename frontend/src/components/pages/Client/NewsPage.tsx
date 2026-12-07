@@ -72,7 +72,8 @@ export default function NewsPage() {
 
   const handleSyncClick = async () => {
     const ok = await fetchNews(); // 동일 함수 재사용
-    showAlert(ok ? t("news.syncDone") : t("news.syncFailed"));
+    if (ok) showAlert(t("news.syncDone"));
+    else showAlert(t("news.syncFailed"), "error");
   };
 
   return (

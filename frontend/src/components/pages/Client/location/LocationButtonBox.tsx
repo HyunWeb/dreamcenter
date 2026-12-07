@@ -60,7 +60,7 @@ export default function LocationButtonBox() {
     };
     try {
       if (!phone1.length) {
-        showAlert(t("location.requireMainPhone"));
+        showAlert(t("location.requireMainPhone"), "error");
         return;
       }
       const result = await geocode(address);
@@ -76,7 +76,7 @@ export default function LocationButtonBox() {
         setEditEndTime(endTime);
       }
     } catch (err) {
-      showAlert(t("location.invalidAddress"));
+      showAlert(t("location.invalidAddress"), "error");
     }
   };
   return (

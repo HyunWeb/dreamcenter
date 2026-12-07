@@ -250,7 +250,8 @@ export default function FormSection({ setSelectTab }: props) {
       showAlert(
         t("reservation.requiredMissing", {
           fields: missing.map((c) => c.label).join(", "),
-        })
+        }),
+        "error"
       );
       const first = document.getElementById(missing[0].focusId);
       first?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -274,7 +275,12 @@ export default function FormSection({ setSelectTab }: props) {
       formData.append("images", file);
     });
     const res = await PostReservation(formData);
-    showAlert(res?.data.message);
+    // 실패하면 입력한 내용을 지우지 않고 그대로 둔다.
+    if (!res) {
+      showAlert(t("reservation.submitFailed"), "error");
+      return;
+    }
+    showAlert(t("reservation.submitted"));
     resetForm();
     setSelectTab(false);
   };

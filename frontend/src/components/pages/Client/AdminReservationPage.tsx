@@ -124,13 +124,13 @@ export default function AdminReservationPage() {
   ];
   useEffect(() => {
     if (!isLogin) {
-      showAlert(t("common.loginRequired"));
+      showAlert(t("common.loginRequired"), "error");
       navigate("/", { replace: true });
       return;
     }
     // 화면 차단은 편의용이고, 실제 데이터는 서버가 관리자만 내려준다.
     if (role !== "admin") {
-      showAlert(t("common.adminOnly"));
+      showAlert(t("common.adminOnly"), "error");
       navigate("/", { replace: true });
       return;
     }

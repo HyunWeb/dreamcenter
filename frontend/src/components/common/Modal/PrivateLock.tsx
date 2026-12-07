@@ -91,7 +91,7 @@ export default function PrivateLock() {
         state: { question: res.question, answer: res.answer },
       });
     } else {
-      showAlert(res?.message || t("privateLock.wrongPassword"));
+      showAlert(res?.message || t("privateLock.wrongPassword"), "error");
       setPassword(["", "", "", ""]);
     }
   };

@@ -46,10 +46,10 @@ export default function QuestionButtonBox() {
 
   const handleSubmit = async () => {
     if (title === "" || message === "") {
-      showAlert(t("questions.requireTitleMessage"));
+      showAlert(t("questions.requireTitleMessage"), "error");
     }
     if (privateChecked === true && privatePassword?.length !== 4) {
-      showAlert(t("questions.requirePassword"));
+      showAlert(t("questions.requirePassword"), "error");
     }
     if (privateChecked === false) {
       setPrivatePassword(null);

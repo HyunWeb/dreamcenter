@@ -23,7 +23,7 @@ API.interceptors.response.use(
   (error) => {
     const data = error?.response?.data;
     if (data && AUTH_ERROR_CODES.includes(data.code)) {
-      useAlertStore.getState().showAlert(data.message);
+      useAlertStore.getState().showAlert(data.message, "error");
     }
     return Promise.reject(error);
   }

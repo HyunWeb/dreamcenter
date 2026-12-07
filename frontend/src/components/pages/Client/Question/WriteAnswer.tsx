@@ -94,7 +94,7 @@ export default function WriteAnswer({ setVeiwWriteAnswer, answer }: Props) {
   }, [answer]);
 
   const hancleCancle = () => {
-    showAlert(t("questions.answerClosed"));
+    showAlert(t("questions.answerClosed"), "info");
     setVeiwWriteAnswer(false);
   };
 

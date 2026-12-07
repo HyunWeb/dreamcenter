@@ -47,11 +47,11 @@ export default function MainModalButtonBox() {
 
   const handleSubmit = async () => {
     if (title1.trim() === "" || title2.trim() === "" || message.trim() === "") {
-      showAlert(t("main.requireAll"));
+      showAlert(t("main.requireAll"), "error");
       return;
     }
     if (!MainAbout.image_url) {
-      showAlert(t("main.noCurrentImage"));
+      showAlert(t("main.noCurrentImage"), "error");
     }
     const formData = new FormData();
     formData.append("title1", title1);
