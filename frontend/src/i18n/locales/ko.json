@@ -335,6 +335,7 @@
     "statusWaiting": "상담 확인 대기 중",
     "attachmentAlt": "예약상담 첨부 이미지",
     "submitted": "예약 상담이 등록되었습니다.",
-    "submitFailed": "예약 신청에 실패했습니다. 잠시 후 다시 시도해 주세요."
+    "submitFailed": "예약 신청에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    "markConfirmed": "확인완료"
   }
 }

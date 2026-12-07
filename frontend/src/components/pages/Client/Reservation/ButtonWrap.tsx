@@ -161,7 +161,7 @@ export default function ButtonWrap({
         {type === "AdminPage" && (
           <>
             <ConfirmButton onClick={handleConfirm}>
-              {t("reservation.confirmed")}
+              {t("reservation.markConfirmed")}
             </ConfirmButton>
             <Button onClick={handleUnConfirm}>{t("reservation.unconfirm")}</Button>
             <DeleteButton onClick={handleDelete}>{t("common.delete")}</DeleteButton>

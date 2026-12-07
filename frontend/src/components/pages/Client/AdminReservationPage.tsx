@@ -227,7 +227,7 @@ export default function AdminReservationPage() {
             />
           ) : (
             <StyleButton
-              name={t("reservation.confirmed")}
+              name={t("reservation.markConfirmed")}
               Bgcolor="green"
               TitleColor="white"
               onClick={handleCheck}
