@@ -1,0 +1,341 @@
+{
+  "site": {
+    "name": "Dream Study Abroad",
+    "logoAlt": "Main logo"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "confirm": "OK",
+    "edit": "Edit",
+    "close": "Close",
+    "more": "More",
+    "imageOverlayAlt": "Image overlay",
+    "register": "Register",
+    "selectFile": "Please select a file",
+    "selectFileDot": "Please select a file.",
+    "editDone": "Changes saved.",
+    "noData": "No data.",
+    "saved": "Data saved successfully.",
+    "learnMore": "Learn more",
+    "enterContent": "Please enter content",
+    "noImage": "No images.",
+    "save": "Save",
+    "saveFailed": "Failed to save.",
+    "savedOk": "Saved successfully.",
+    "editText": "Edit text",
+    "editInfo": "Edit info",
+    "back": "Back",
+    "change": "Change",
+    "deleteDone": "Deleted.",
+    "registerDone": "Registered.",
+    "contentPlaceholder": "Please enter content",
+    "enterContentDot": "Please enter content",
+    "photoLabel": "Photos",
+    "writer": "Author",
+    "titleLabel": "Title",
+    "number": "No.",
+    "registeredAt": "Date",
+    "loading": "Loading…",
+    "selectAll": "Select all",
+    "unselectAll": "Deselect",
+    "delete": "Delete",
+    "select": "Select",
+    "loginRequired": "Please log in first",
+    "adminOnly": "This page is for administrators only."
+  },
+  "nav": {
+    "schools": "Universities",
+    "news": "News",
+    "questions": "Q&A",
+    "reservation": "Book a consultation",
+    "gallery": "Gallery",
+    "location": "Directions",
+    "adminReservation": "Bookings"
+  },
+  "login": {
+    "honorific": "",
+    "naverLogout": "Log out (Naver)",
+    "naverLogin": "Log in with Naver",
+    "failed": "Login failed.",
+    "noCode": "The login URL code is missing."
+  },
+  "footer": {
+    "defaultTitle": "UZBEKISTAN MEDICAL SCHOOLS",
+    "defaultDescription": "Dream Study Abroad | Uzbekistan study-abroad consulting\nCEO: Gildong Hong | Business reg. no.: 405-04-98518\nAddress: 2F Seonghwa Bldg, 11-13 Hwarang-ro 8-gil, Suseong-gu, Daegu\nPhone: 010-1234-5678 | Email: uzbekdoctordream@gmail.com\nHours: Weekdays 10:00 - 18:00 (closed weekends/holidays)",
+    "updated": "Footer updated.",
+    "editTitle": "Edit info",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Enter the page title",
+    "descriptionLabel": "Details",
+    "descriptionPlaceholder": "Enter the details"
+  },
+  "modal": {
+    "privacyTitle": "Personal information collection and use",
+    "myReservationTitle": "My booking"
+  },
+  "phone": {
+    "title": "Dream Study Abroad phone",
+    "mobileOnly": "Calling is available on mobile."
+  },
+  "privateLock": {
+    "wrongPassword": "Incorrect password.",
+    "title": "This question is private.",
+    "descPrefix": "To view this question, ",
+    "descStrong": "please enter the password."
+  },
+  "privacy": {
+    "intro": "Dream Study Abroad collects and uses personal information as follows to book consultations.",
+    "itemsLabel": "Items collected",
+    "items": "Name, phone, age, preferred date and time, school/major/education, photos, referrer, main inquiry",
+    "purposeLabel": "Purpose",
+    "purpose": "Providing consultations, scheduling, verifying applicant information and tailored guidance",
+    "retentionLabel": "Retention period",
+    "retention": "Kept for 1 year from collection, then destroyed",
+    "refusalLabel": "Right to refuse",
+    "refusal": "You may refuse to provide personal information, but consultation services may then be limited."
+  },
+  "seo": {
+    "home": {
+      "title": "Medical School in Uzbekistan | Dream Study Abroad",
+      "description": "Dream Study Abroad guides you through studying medicine in Uzbekistan: admissions counseling and enrollment, from consultation to settling in."
+    },
+    "about": {
+      "title": "About us | Dream Study Abroad",
+      "description": "Meet Dream Study Abroad, specialists in medical study in Uzbekistan, and our admissions experience."
+    },
+    "office": {
+      "title": "Tashkent office | Dream Study Abroad",
+      "description": "Our local office in Tashkent supports students settling into life in Uzbekistan."
+    },
+    "schools": {
+      "title": "Medical universities in Uzbekistan (Tashkent, Samarkand, Bukhara) | Dream Study Abroad",
+      "description": "Dream Study Abroad introduces Tashkent, Samarkand and Bukhara medical universities, with recognized university information and freshman/transfer procedures."
+    },
+    "transfer": {
+      "title": "Transfer to medical school in Uzbekistan | Dream Study Abroad",
+      "description": "Transfer guide for (expected) 4-year university graduates: eligibility and procedures for Tashkent, Samarkand and Andijan medical universities."
+    },
+    "news": {
+      "title": "News | Dream Study Abroad",
+      "description": "The latest news and admissions information on medical study in Uzbekistan."
+    },
+    "gallery": {
+      "title": "Gallery | Dream Study Abroad",
+      "description": "Photos of our students' activities in Uzbekistan."
+    },
+    "location": {
+      "title": "Directions | Dream Study Abroad",
+      "description": "Our location and how to book a consultation. Please book before visiting."
+    },
+    "questions": {
+      "title": "Q&A | Dream Study Abroad",
+      "description": "Ask your questions about studying medicine in Uzbekistan on our Q&A board."
+    },
+    "reservation": {
+      "title": "Free consultation | Dream Study Abroad",
+      "description": "Book a consultation on studying medicine in Uzbekistan. We guide you from counseling to enrollment."
+    },
+    "adminReservation": {
+      "title": "Bookings | Dream Study Abroad",
+      "description": "Booking management page for administrators."
+    }
+  },
+  "main": {
+    "heroEditTitle": "Edit title",
+    "title1Label": "Title 1",
+    "title2Label": "Title 2",
+    "descriptionLabel": "Description",
+    "contentPlaceholder": "Please enter content",
+    "photoLabel": "Photo",
+    "keepImageNote": "※ If no image is attached, the previous image is kept.",
+    "requireAll": "Please fill in Title 1, Title 2 and Description",
+    "noCurrentImage": "There is no current image. Please save a photo. ",
+    "subTitlePlaceholder": "Enter the subtitle",
+    "mainTitlePlaceholder": "Enter the main title",
+    "defaultTitle": "Dream Study Abroad, specialists in medical study in Uzbekistan",
+    "defaultSubTitle": "Dream Study Abroad supports your global future.",
+    "defaultContent": "No. 1 in medical school enrollments in Uzbekistan, 2020 ~ 2025",
+    "galleryTitle": "Dream Study Abroad gallery",
+    "galleryImageAlt": "Gallery image",
+    "newsTitle": "Dream Center news at a glance",
+    "goToBlog": "Go to blog",
+    "officeTitle": "Tashkent office",
+    "officeDescLine1": "Managed directly on the ground in Uzbekistan,",
+    "officeDescLine2": " we support every step of your student life.",
+    "officePhotoAlt": "Tashkent office photo"
+  },
+  "about": {
+    "pageTitle": "Dream Study Abroad",
+    "officePageTitle": "Tashkent office"
+  },
+  "contentEdit": {
+    "imageRegister": "Add images",
+    "imageList": "Image list",
+    "photoAlt": "Agency photo",
+    "imageAlt": "Agency image",
+    "editImage": "Edit images",
+    "previewAlt": "Preview",
+    "uploadDone": "Images uploaded.",
+    "editContent": "Edit content",
+    "write": "Write",
+    "preview": "Preview"
+  },
+  "schools": {
+    "pageTitle": "Universities",
+    "tashkent": "Tashkent",
+    "samarkand": "Samarkand",
+    "bukhara": "Bukhara",
+    "cta": "Book a free admissions consultation",
+    "editTitle": "Edit university text",
+    "introLabel": "Intro",
+    "hintIntro": "💡 Keywords to keep for search: medical school Uzbekistan, Uzbek medical school, overseas medical school",
+    "hintTashkent": "💡 Keyword to keep for search: Tashkent medical school",
+    "hintSamarkand": "💡 Keyword to keep for search: Samarkand medical school",
+    "hintBukhara": "💡 Keyword to keep for search: Bukhara medical school"
+  },
+  "transfer": {
+    "pageTitle": "Transfer",
+    "targetTitle": "Who can transfer and universities",
+    "processTitle": "Transfer process",
+    "mouTitle": "Check for agencies with an official MOU",
+    "cta": "Book a transfer consultation",
+    "editTitle": "Edit transfer text",
+    "introLabel": "Intro",
+    "hintIntro": "💡 Keyword to keep for search: medical school transfer",
+    "targetLabel": "Eligibility and universities",
+    "hintTarget": "💡 Keywords to keep for search: medical school transfer, Tashkent, Samarkand, Andijan medical school",
+    "processLabel": "Process",
+    "processHint": "Enter one step per line. Each line becomes a list item.",
+    "processNoteLabel": "Note below the process",
+    "mouLabel": "MOU note",
+    "contactLabel": "Contact note"
+  },
+  "news": {
+    "pageTitle": "News",
+    "syncDone": "Blog synced.",
+    "syncButton": "Sync blog",
+    "source": "Naver Blog",
+    "syncFailed": "Could not load blog posts. Please try again later.",
+    "loadFailed": "Could not load blog posts."
+  },
+  "gallery": {
+    "pageTitle": "Gallery",
+    "editImage": "Edit images",
+    "imageAlt": "Dream Study Abroad image"
+  },
+  "location": {
+    "pageTitle": "Directions",
+    "defaultAddress": "2F Seonghwa Bldg, 11-13 Hwarang-ro 8-gil, Suseong-gu, Daegu",
+    "reserveNotice": "※ Please book in advance before visiting for a consultation.",
+    "address": "Address",
+    "phone": "Phone",
+    "hours": "Hours",
+    "goReservation": "Book a consultation",
+    "go": "Go",
+    "addressPlaceholder": "Enter the address",
+    "mainPhone": "Main phone",
+    "mainPhonePlaceholder": "Enter the main phone number",
+    "mainPhoneNote": "※ The main phone number is used for the call shortcut button.",
+    "subPhone": "Secondary phone",
+    "subPhonePlaceholder": "Enter the secondary phone number",
+    "requireMainPhone": "Please enter the main phone number",
+    "invalidAddress": "The address is not valid.",
+    "addressNotFound": "Address not found.",
+    "days": {
+      "weekdays": "Weekdays",
+      "weekends": "Weekends",
+      "everyday": "Open every day"
+    }
+  },
+  "questions": {
+    "pageTitle": "Q&A",
+    "detailTitle": "Question",
+    "writeTitle": "New question",
+    "answered": "Answered",
+    "waiting": "Waiting",
+    "privateRow": "[Private question]",
+    "answerStatus": "Status",
+    "write": "Write",
+    "answerTitle": "Answer from our staff",
+    "cancelInput": "Cancel",
+    "editAnswer": "Edit answer",
+    "addAnswer": "Answer",
+    "deleteQuestion": "Delete question",
+    "imageAlt": "Question image",
+    "passwordPlaceholder": "Enter 4 digits",
+    "titlePlaceholder": "Enter a title",
+    "requireTitleMessage": "Please enter both a title and your question",
+    "requirePassword": "Please enter all 4 digits of the private password",
+    "noSearchResult": "No results found.",
+    "searchPlaceholder": "Enter a search term",
+    "answerClosed": "The answer box will close.",
+    "answerSaved": "Answer posted.",
+    "writeAnswer": "Write an answer",
+    "answerLabel": "Answer",
+    "messageLabel": "Question",
+    "setPrivate": "Make private",
+    "password": "Password",
+    "locked": {
+      "title": "This question is private",
+      "line1": "The author set a password for this question.",
+      "line2": "Enter the password to see the question and answer.",
+      "toList": "Back to list",
+      "enterPassword": "Enter password"
+    }
+  },
+  "reservation": {
+    "pageTitle": "Book a consultation",
+    "myListTitle": "My inquiries/bookings",
+    "adminTitle": "Bookings",
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "date": "Consultation date",
+      "dateTime": "Date and time",
+      "age": "Age",
+      "school": "School / major / education",
+      "schoolShort": "School / major / education",
+      "schoolAdmin": "Education / school / major",
+      "admission": "Freshman / transfer",
+      "recommender": "Referrer",
+      "message": "Main inquiry",
+      "photo": "Photos",
+      "agreePrivacy": "Privacy consent",
+      "applicant": "Applicant",
+      "confirmStatus": "Status"
+    },
+    "admission": {
+      "select": "Select type",
+      "new": "Freshman",
+      "transfer": "Transfer"
+    },
+    "requiredMissing": "Please fill in the required fields: {{fields}}",
+    "descLine1": "Consultations are only available with a booking below. ",
+    "descLine2": "Inaccurate or incomplete answers may make consultation difficult. Thank you.",
+    "transferNote": "※ For transfer inquiries, please email your transcript to uzbekdoctordream@gmail.com",
+    "agreePrivacy": "I agree to the collection of personal information.",
+    "viewPrivacy": "View details",
+    "agePlaceholder": "Enter your age",
+    "timeSelect": "Select a time",
+    "noFiles": "No files selected.",
+    "namePlaceholder": "Jane Doe",
+    "schoolPlaceholder": "e.g. Business major, enrolled",
+    "confirmed": "Confirmed",
+    "unconfirmed": "Unconfirmed",
+    "unconfirm": "Unconfirm",
+    "cancelConfirm": "Cancel confirmation",
+    "toList": "Back to list",
+    "deleted": "Booking deleted.",
+    "confirmDone": "Marked as confirmed.",
+    "unconfirmDone": "Confirmation removed.",
+    "toggled": "Confirmation status changed.",
+    "notFound": "Booking not found.",
+    "statusConfirmed": "✓ Consultation confirmed",
+    "statusWaiting": "Waiting for confirmation",
+    "attachmentAlt": "Booking attachment",
+    "submitted": "Your consultation has been booked.",
+    "submitFailed": "Booking failed. Please try again later.",
+    "markConfirmed": "Mark as confirmed"
+  }
+}
