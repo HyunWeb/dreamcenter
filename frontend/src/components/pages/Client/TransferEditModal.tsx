@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import Button from "@/components/common/Button";
 import FormRow from "@/components/pages/Client/Reservation/InputGroup/FormRow";
@@ -67,6 +68,7 @@ const ButtonBox = styled.div`
 `;
 
 export default function TransferEditModal() {
+  const { t } = useTranslation();
   const { draft, setDraftField, setData, setIsModalOpen } = TransferStore();
   const { showAlert } = useAlertStore();
 
@@ -76,28 +78,28 @@ export default function TransferEditModal() {
     const res = await PostTransferContent(draft);
     if (res) {
       setData(draft);
-      showAlert("수정이 완료되었습니다.");
+      showAlert(t("common.editDone"));
       setIsModalOpen(false);
     } else {
-      showAlert("저장에 실패했습니다.");
+      showAlert(t("common.saveFailed"), "error");
     }
   };
 
   return (
     <Div>
-      <h2 className="Section-title">편입안내 문구 수정</h2>
+      <h2 className="Section-title">{t("transfer.editTitle")}</h2>
 
-      <FormRow htmlFor="intro" label="상단 소개" required NeedWrapper={false}>
+      <FormRow htmlFor="intro" label={t("transfer.introLabel")} required NeedWrapper={false}>
         <Textarea
           value={draft.intro}
           onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setDraftField("intro", e.target.value)}
         />
       </FormRow>
-      <KeywordHint>💡 검색노출 유지 권장 키워드: 의대편입</KeywordHint>
+      <KeywordHint>{t("transfer.hintIntro")}</KeywordHint>
 
       <FormRow
         htmlFor="eligibility_body"
-        label="편입 대상 및 대학"
+        label={t("transfer.targetLabel")}
         required
         NeedWrapper={false}
       >
@@ -107,12 +109,12 @@ export default function TransferEditModal() {
         />
       </FormRow>
       <KeywordHint>
-        💡 검색노출 유지 권장 키워드: 의대편입, 타슈켄트의대, 사마르칸트의대, 안디잔의대
+        {t("transfer.hintTarget")}
       </KeywordHint>
 
       <FormRow
         htmlFor="steps_body"
-        label="편입 절차"
+        label={t("transfer.processLabel")}
         required
         NeedWrapper={false}
       >
@@ -121,10 +123,10 @@ export default function TransferEditModal() {
           onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setDraftField("steps_body", e.target.value)}
         />
       </FormRow>
-      <Hint>한 줄에 한 단계씩 입력하세요. 줄바꿈마다 목록 항목으로 표시됩니다.</Hint>
+      <Hint>{t("transfer.processHint")}</Hint>
       <FormRow
         htmlFor="procedure_note"
-        label="절차 하단 안내"
+        label={t("transfer.processNoteLabel")}
         required={false}
         NeedWrapper={false}
       >
@@ -135,7 +137,7 @@ export default function TransferEditModal() {
       </FormRow>
       <FormRow
         htmlFor="mou_notice_body"
-        label="MOU 안내"
+        label={t("transfer.mouLabel")}
         required={false}
         NeedWrapper={false}
       >
@@ -146,7 +148,7 @@ export default function TransferEditModal() {
       </FormRow>
       <FormRow
         htmlFor="contact_note"
-        label="문의 안내"
+        label={t("transfer.contactLabel")}
         required={false}
         NeedWrapper={false}
       >
@@ -158,13 +160,13 @@ export default function TransferEditModal() {
 
       <ButtonBox>
         <Button
-          name="취소"
+          name={t("common.cancel")}
           Bgcolor="grey"
           TitleColor="darkGrey"
           onClick={handleCancel}
         />
         <Button
-          name="저장"
+          name={t("common.save")}
           Bgcolor="green"
           TitleColor="white"
           onClick={handleSubmit}

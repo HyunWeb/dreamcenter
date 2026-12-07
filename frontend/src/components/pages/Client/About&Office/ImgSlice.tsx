@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import ImgViewBox from "./ImgViewBox";
 import ImgListBox from "./ImgListBox";
@@ -31,6 +32,7 @@ const EditButton = styled(Button)`
   }
 `;
 export default function ImgSlice() {
+  const { t } = useTranslation();
   const { setIsModalOpen } = UseModalStore();
   const { role } = useUserStore();
   const OpenModal = () => {
@@ -40,7 +42,7 @@ export default function ImgSlice() {
     <Section>
       {role === "admin" && (
         <EditButton
-          name="이미지 수정"
+          name={t("contentEdit.editImage")}
           Bgcolor="green"
           TitleColor="white"
           onClick={OpenModal}

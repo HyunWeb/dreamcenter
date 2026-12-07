@@ -1,4 +1,5 @@
 import { ReservationInputStore } from "@/store/userStore";
+import { useTranslation } from "react-i18next";
 import React from "react";
 import styled from "styled-components";
 
@@ -10,6 +11,7 @@ const SingleInput = styled.input`
   font-size: 16px;
 `;
 export default function SchoolInputGroup() {
+  const { t } = useTranslation();
   const { school, setSchool } = ReservationInputStore();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -20,7 +22,7 @@ export default function SchoolInputGroup() {
       <SingleInput
         type="text"
         id="school"
-        placeholder="ex) 한국대학교 경영학과 재학중"
+        placeholder={t("reservation.schoolPlaceholder")}
         required
         value={school}
         onChange={handleChange}

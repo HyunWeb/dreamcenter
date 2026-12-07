@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import {
   MainDataProps,
   QuestionData,
@@ -325,17 +326,22 @@ export const MainStore = create<MainProps>((set) => ({
   setMainAbout: (state: MainDataProps) => set({ MainAbout: state }),
 }));
 
+// success: 초록 체크 / error: 빨간 X (실패, 입력 누락, 권한 없음) / info: 회색 i (단순 안내)
+export type AlertType = "success" | "error" | "info";
+
 interface useAlertProps {
   message: string;
+  alertType: AlertType;
   isVisible: boolean;
   timeId: ReturnType<typeof setTimeout> | null;
   setIsVisible: (state: boolean) => void;
-  showAlert: (msg: string) => void;
+  showAlert: (msg: string, type?: AlertType) => void;
   hideAlert: () => void;
 }
 
 export const useAlertStore = create<useAlertProps>((set, get) => ({
   message: "",
+  alertType: "success",
   isVisible: false,
   timeId: null,
   setIsVisible: (state) => set({ isVisible: state }),
@@ -346,11 +352,11 @@ export const useAlertStore = create<useAlertProps>((set, get) => ({
     set({ isVisible: false, timeId: null });
   },
 
-  showAlert: (msg: string) => {
+  showAlert: (msg: string, type: AlertType = "success") => {
     const currentId = get().timeId;
     if (currentId) clearTimeout(currentId); // 이전 타이머 제거
 
-    set({ message: msg, isVisible: true });
+    set({ message: msg, alertType: type, isVisible: true });
 
     const timeout = setTimeout(() => {
       set({ isVisible: false, timeId: null });
@@ -392,7 +398,7 @@ interface MapProps {
 export const MapStore = create<MapProps>((set, get) => ({
   isModalOpen: false,
   setIsModalOpen: (state) => set({ isModalOpen: state }),
-  address: "대구 광역시 수성구 화랑로 8길 11-13 성화빌딩 2층",
+  address: i18n.t("location.defaultAddress"),
   setAddress: (state) => set({ address: state }),
   editAdress: "",
   setEditAdress: (state) => set({ editAdress: state }),

@@ -1,4 +1,5 @@
 import { ControlModalStore, ReservationMyListStore } from "@/store/userStore";
+import { useTranslation } from "react-i18next";
 import { FormData } from "@/types/forms";
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -36,6 +37,7 @@ const TableRow = styled.tr<{ $form: boolean }>`
 `;
 
 export default function TableListItem({ form, orderNum }: TableListItemProps) {
+  const { t } = useTranslation();
   const { checkedList, setCheckedList, currentPage, setViewMode } =
     ReservationMyListStore();
   const [startIndex, setStartIndex] = useState<number>(0);
@@ -82,7 +84,9 @@ export default function TableListItem({ form, orderNum }: TableListItemProps) {
       </td>
       <td>{`${year}.${month}.${date}`}</td>
       <td className="td_confirmed">
-        {form.is_confirmed ? "확인완료" : "미확인"}
+        {form.is_confirmed
+          ? t("reservation.confirmed")
+          : t("reservation.unconfirmed")}
       </td>
     </TableRow>
   );

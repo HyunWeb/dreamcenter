@@ -1,4 +1,5 @@
 import { MapStore } from "@/store/userStore";
+import { useTranslation } from "react-i18next";
 import React from "react";
 import styled from "styled-components";
 
@@ -16,6 +17,7 @@ const StyledSelect = styled.select`
   cursor: pointer;
 `;
 export default function SelectOPTime() {
+  const { t } = useTranslation();
   const { OPDays, setOPDays, startTime, setStartTime, endTime, setEndTime } =
     MapStore();
   const handleOpDayChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -36,9 +38,15 @@ export default function SelectOPTime() {
         value={OPDays}
         onChange={handleOpDayChange}
       >
-        <option value="평일">평일</option>
-        <option value="주말">주말</option>
-        <option value="연중무휴">연중무휴</option>
+        <option value={t("location.days.weekdays")}>
+          {t("location.days.weekdays")}
+        </option>
+        <option value={t("location.days.weekends")}>
+          {t("location.days.weekends")}
+        </option>
+        <option value={t("location.days.everyday")}>
+          {t("location.days.everyday")}
+        </option>
       </StyledSelect>
       <StyledSelect
         name="startTime"

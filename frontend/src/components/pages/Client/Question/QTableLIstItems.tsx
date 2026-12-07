@@ -1,4 +1,5 @@
 import { ReservationMyListStore } from "@/store/userStore";
+import { useTranslation } from "react-i18next";
 import { QuestionData } from "@/types/forms";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -55,6 +56,7 @@ export default function QTableLIstItems({
   form,
   orderNum,
 }: TableListItemProps) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentPage } = ReservationMyListStore();
   const [startIndex, setStartIndex] = useState<number>(0);
@@ -81,12 +83,12 @@ export default function QTableLIstItems({
     <TableRow $form={form.is_confirmed} $private={form.isPrivate}>
       <td>{listNumber}</td>
       <td className="QuestionTitle" onClick={handleClick}>
-        {form.isPrivate ? "[비공개 질문입니다]" : form.title}
+        {form.isPrivate ? t("questions.privateRow") : form.title}
       </td>
       <td className="QuestionNickname">{form.nickname}</td>
       <td className="QuestionDate">{`${year}.${month}.${date}`}</td>
       <td className="td_confirmed">
-        {form.is_confirmed ? "답변완료" : "답변대기"}
+        {form.is_confirmed ? t("questions.answered") : t("questions.waiting")}
       </td>
     </TableRow>
   );

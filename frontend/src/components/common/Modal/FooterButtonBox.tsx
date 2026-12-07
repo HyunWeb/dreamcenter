@@ -1,4 +1,5 @@
 import { postFooter, PostLocation } from "@/api/postApi";
+import { useTranslation } from "react-i18next";
 import Button from "@/components/common/Button";
 import { FooterStore, MapStore, useAlertStore } from "@/store/userStore";
 import React from "react";
@@ -24,6 +25,7 @@ const StyleButton = styled(Button)`
 `;
 
 export default function FooterButtonBox() {
+  const { t } = useTranslation();
   const { showAlert } = useAlertStore();
   const { setIsModalOpen, footerTitle, description } = FooterStore();
   const handleCancle = () => {
@@ -37,20 +39,20 @@ export default function FooterButtonBox() {
     };
     const res = await postFooter(data);
     if (res.message) {
-      showAlert("하단 정보가 수정되었습니다.");
+      showAlert(t("footer.updated"));
       setIsModalOpen(false);
     }
   };
   return (
     <ButtonBox>
       <StyleButton
-        name="취소"
+        name={t("common.cancel")}
         Bgcolor="grey"
         TitleColor="darkGrey"
         onClick={handleCancle}
       />
       <StyleButton
-        name="수정"
+        name={t("common.edit")}
         Bgcolor="green"
         TitleColor="white"
         onClick={handleSubmit}

@@ -1,4 +1,5 @@
 import { AnswerData } from "@/types/forms";
+import { useTranslation } from "react-i18next";
 import React from "react";
 import styled from "styled-components";
 
@@ -31,17 +32,22 @@ const ATitle = styled.div`
 
 const Amessage = styled.div`
   white-space: pre-line;
-  line-height: 1.5;
-  padding: 30px;
+  font-size: 17px;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  padding: 36px 30px;
   @media (max-width: 1024px) {
     font-size: 15px;
-    padding: 15px;
+    line-height: 1.7;
+    padding: 20px 15px;
   }
 `;
 type Props = {
   answer: AnswerData;
 };
 export default function DetailAnswer({ answer }: Props) {
+  const { t } = useTranslation();
   const dateObj = answer?.createdAt ? new Date(answer.createdAt) : null;
   const year = dateObj ? dateObj.getFullYear() : "";
   const month = dateObj ? String(dateObj.getMonth() + 1).padStart(2, "0") : "";
@@ -49,7 +55,7 @@ export default function DetailAnswer({ answer }: Props) {
   return (
     <ASection>
       <ATitle>
-        <h2 className="Question_title">고객센터 담당자의 답변</h2>
+        <h2 className="Question_title">{t("questions.answerTitle")}</h2>
         <div className="meta-Info">
           <span>admin</span>
           <span>|</span>

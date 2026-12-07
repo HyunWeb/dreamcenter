@@ -1,4 +1,5 @@
 import { PostAnswerSubmit } from "@/api/postApi";
+import { useTranslation } from "react-i18next";
 import Button from "@/components/common/Button";
 import { useAlertStore } from "@/store/userStore";
 import { AnswerData } from "@/types/forms";
@@ -82,6 +83,7 @@ interface Props {
   answer?: AnswerData;
 }
 export default function WriteAnswer({ setVeiwWriteAnswer, answer }: Props) {
+  const { t } = useTranslation();
   const { showAlert } = useAlertStore();
   const { id } = useParams<{ id: string }>();
   const [message, setMessage] = useState("");
@@ -92,7 +94,7 @@ export default function WriteAnswer({ setVeiwWriteAnswer, answer }: Props) {
   }, [answer]);
 
   const hancleCancle = () => {
-    showAlert("입력창이 닫힙니다.");
+    showAlert(t("questions.answerClosed"), "info");
     setVeiwWriteAnswer(false);
   };
 
@@ -101,7 +103,7 @@ export default function WriteAnswer({ setVeiwWriteAnswer, answer }: Props) {
     const res = await PostAnswerSubmit(id, message);
 
     if (res.success) {
-      showAlert("답변이 등록되었습니다.");
+      showAlert(t("questions.answerSaved"));
       setVeiwWriteAnswer(false);
     }
   };
@@ -112,27 +114,27 @@ export default function WriteAnswer({ setVeiwWriteAnswer, answer }: Props) {
   return (
     <Section>
       <ATitle>
-        <h2 className="Answer_title">답변 작성</h2>
+        <h2 className="Answer_title">{t("questions.writeAnswer")}</h2>
       </ATitle>
       <AMessage>
-        <label htmlFor="answer">답변사항</label>
+        <label htmlFor="answer">{t("questions.answerLabel")}</label>
         <textarea
           name="answer"
           id="answer"
-          placeholder="내용을 입력해주세요"
+          placeholder={t("common.enterContentDot")}
           value={message}
           onChange={(e) => handleChangeMessage(e)}
         />
       </AMessage>
       <AButtonBox>
         <StyleButton
-          name="취소"
+          name={t("common.cancel")}
           Bgcolor="grey"
           TitleColor="darkGrey"
           onClick={hancleCancle}
         />
         <StyleButton
-          name="등록"
+          name={t("common.register")}
           Bgcolor="green"
           TitleColor="white"
           onClick={handleAnserSubmit}

@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import Button from "../../../../common/Button";
 import {
@@ -61,6 +62,7 @@ export default function SwichButtons({
   files,
   setFiles,
 }: SwitchButtonsProps) {
+  const { t } = useTranslation();
   const { showAlert } = useAlertStore();
   const { setIsModalOpen, setLoadingUI } = UseModalStore();
   const CloseModal = () => {
@@ -84,7 +86,7 @@ export default function SwichButtons({
       await PostGalleryImages(formData);
     }
     setLoadingUI(false);
-    showAlert("이미지 업로드가 완료되었습니다.");
+    showAlert(t("contentEdit.uploadDone"));
     setFiles([]);
     setIsModalOpen(false);
   };
@@ -113,27 +115,27 @@ export default function SwichButtons({
       res = await EditGalleryImges(newArray as GallerySlide[]);
     }
     setLoadingUI(false);
-    showAlert("수정이 완료되었습니다.");
+    showAlert(t("common.editDone"));
     setIsModalOpen(false);
   };
   return (
     <ButtonWrap>
       <StyledButton
-        name="취소"
+        name={t("common.cancel")}
         Bgcolor="grey"
         TitleColor="darkGrey"
         onClick={CloseModal}
       />
       {selectTab ? (
         <StyledButton
-          name="등록"
+          name={t("common.register")}
           Bgcolor="green"
           TitleColor="white"
           onClick={handleSubmit}
         />
       ) : (
         <StyledButton
-          name="수정"
+          name={t("common.edit")}
           Bgcolor="green"
           TitleColor="white"
           onClick={handleEdit}

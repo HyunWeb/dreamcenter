@@ -1,4 +1,5 @@
 import { PostQuestion } from "@/api/postApi";
+import { useTranslation } from "react-i18next";
 import Button from "@/components/common/Button";
 import {
   QuestionWritePageStore,
@@ -24,6 +25,7 @@ const StyleButton = styled(Button)`
 `;
 
 export default function QuestionButtonBox() {
+  const { t } = useTranslation();
   const { showAlert } = useAlertStore();
   const {
     // QustionUserId,
@@ -44,10 +46,10 @@ export default function QuestionButtonBox() {
 
   const handleSubmit = async () => {
     if (title === "" || message === "") {
-      showAlert("제목과 질문사항을 모두 입력해주세요");
+      showAlert(t("questions.requireTitleMessage"), "error");
     }
     if (privateChecked === true && privatePassword?.length !== 4) {
-      showAlert("비공개 비밀번호 4자리를 모두 입력해주세요");
+      showAlert(t("questions.requirePassword"), "error");
     }
     if (privateChecked === false) {
       setPrivatePassword(null);
@@ -75,7 +77,7 @@ export default function QuestionButtonBox() {
 
     const res = await PostQuestion(formData);
     if (res.message) {
-      showAlert("등록이 완료되었습니다.");
+      showAlert(t("common.registerDone"));
       resetForm();
       setFiles([]);
       navigate(-1);
@@ -84,13 +86,13 @@ export default function QuestionButtonBox() {
   return (
     <ButtonBox>
       <StyleButton
-        name="취소"
+        name={t("common.cancel")}
         Bgcolor="grey"
         TitleColor="darkGrey"
         onClick={handleBack}
       />
       <StyleButton
-        name="등록"
+        name={t("common.register")}
         Bgcolor="green"
         TitleColor="white"
         onClick={handleSubmit}

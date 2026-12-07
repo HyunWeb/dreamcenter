@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 
 import {
@@ -52,6 +53,7 @@ const Div = styled.div`
 `;
 
 export default function EditModal() {
+  const { t } = useTranslation();
   const { loadingUI } = UseModalStore();
   const { showAlert } = useAlertStore();
   const [files, setFiles] = useState<FileItem[]>([]);
@@ -70,7 +72,7 @@ export default function EditModal() {
         response = await GetGalleryImages();
       }
       if (!response) {
-        showAlert("데이터가 없습니다.");
+        showAlert(t("common.noData"), "error");
         return;
       }
       setExistingImages(response.slides);
@@ -83,8 +85,8 @@ export default function EditModal() {
       <TabSwitch
         selectTab={selectTab}
         setSelectTab={setSelectTab}
-        Title1="이미지 등록"
-        Title2="이미지 목록"
+        Title1={t("contentEdit.imageRegister")}
+        Title2={t("contentEdit.imageList")}
       />
       {selectTab ? (
         <SaveImgSection files={files} setFiles={setFiles} />

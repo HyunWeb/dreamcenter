@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import { useTranslation } from "react-i18next";
 import UserIdInputGroup from "../Reservation/InputGroup/UserIdInputGroup";
 import Button from "@/components/common/Button";
 import styled from "styled-components";
@@ -14,6 +15,7 @@ const Div = styled.div`
   width: 100%;
 `;
 export default function UserIdInput() {
+  const { t } = useTranslation();
   const { changeName, setChangeName } = QuestionWritePageStore();
   const { role } = useUserStore();
 
@@ -30,7 +32,7 @@ export default function UserIdInput() {
           <UserIdInputGroup type="readOnly" />
           {role === "admin" && (
             <StyledButton
-              name="변경"
+              name={t("common.change")}
               Bgcolor="green"
               TitleColor="white"
               onClick={hancleChange}
@@ -41,7 +43,7 @@ export default function UserIdInput() {
         <>
           <UserIdInputGroup type="input" buttonRef={buttonRef} />
           <StyledButton
-            name="확인"
+            name={t("common.confirm")}
             Bgcolor="green"
             TitleColor="white"
             onClick={hancleChange}

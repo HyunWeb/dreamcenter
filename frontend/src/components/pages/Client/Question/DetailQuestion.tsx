@@ -1,4 +1,5 @@
 import { QuestionData } from "@/types/forms";
+import { useTranslation } from "react-i18next";
 import React from "react";
 import styled from "styled-components";
 
@@ -27,22 +28,41 @@ const QTitle = styled.div`
   }
 `;
 
+// 본문 가독성: 줄 간격, 작성자가 넣은 줄바꿈 유지, 단어 중간에서 줄이 끊기지 않게
 const QMessage = styled.div`
-  padding: 30px;
+  padding: 36px 30px;
   border-bottom: 1px solid #dddddd;
-  display: flex;
-  flex-direction: column;
+  font-size: 17px;
+  line-height: 1.8;
+  white-space: pre-line;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   @media (max-width: 1024px) {
-    padding: 15px;
+    padding: 20px 15px;
+    font-size: 15px;
+    line-height: 1.7;
   }
 `;
 const QImage = styled.div`
-  margin: 70px 0;
+  margin: 40px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  img {
+    max-width: 100%;
+  }
   @media (max-width: 1024px) {
-    margin: 30px 0;
+    margin: 24px 0;
     img {
       width: 100%;
     }
+  }
+`;
+// 첨부 이미지가 없을 때 질문과 답변 사이 간격
+const QSpacer = styled.div`
+  height: 60px;
+  @media (max-width: 1024px) {
+    height: 30px;
   }
 `;
 
@@ -51,6 +71,7 @@ type Props = {
 };
 
 export default function DetailQuestion({ question }: Props) {
+  const { t } = useTranslation();
   const dateObj = question?.createdAt ? new Date(question.createdAt) : null;
   const year = dateObj ? dateObj.getFullYear() : "";
   const month = dateObj ? String(dateObj.getMonth() + 1).padStart(2, "0") : "";
@@ -66,11 +87,15 @@ export default function DetailQuestion({ question }: Props) {
         </div>
       </QTitle>
       <QMessage>{question?.message}</QMessage>
-      <QImage>
-        {question?.file.map((item, index) => {
-          return <img src={item} alt="질문 등록 이미지" key={index} />;
-        })}
-      </QImage>
+      {question?.file?.length ? (
+        <QImage>
+          {question.file.map((item, index) => {
+            return <img src={item} alt={t("questions.imageAlt")} key={index} />;
+          })}
+        </QImage>
+      ) : (
+        <QSpacer />
+      )}
     </section>
   );
 }

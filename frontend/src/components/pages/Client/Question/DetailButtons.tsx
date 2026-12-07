@@ -1,4 +1,5 @@
 import { DeleteQuestion } from "@/api/postApi";
+import { useTranslation } from "react-i18next";
 import { useAlertStore, useUserStore } from "@/store/userStore";
 import { AnswerData } from "@/types/forms";
 import React, { SetStateAction } from "react";
@@ -55,6 +56,7 @@ export default function DetailButtons({
   answer,
   sns_id,
 }: Props) {
+  const { t } = useTranslation();
   const { showAlert } = useAlertStore();
   const { id } = useParams<{ id: string }>();
   const naviagte = useNavigate();
@@ -72,21 +74,27 @@ export default function DetailButtons({
     const res = await DeleteQuestion(id);
 
     if (res?.success) {
-      showAlert("삭제가 완료되었습니다.");
+      showAlert(t("common.deleteDone"));
       naviagte(-1);
     }
   };
   return (
     <Div>
-      <Button onClick={handleBack}>뒤로가기</Button>
+      <Button onClick={handleBack}>{t("common.back")}</Button>
       <Wrap>
         {role === "admin" && (
           <ConfirmButton onClick={handleChange}>
-            {ViewWriteAnswer ? "입력취소" : answer ? "답변수정" : "답변달기"}
+            {ViewWriteAnswer
+              ? t("questions.cancelInput")
+              : answer
+              ? t("questions.editAnswer")
+              : t("questions.addAnswer")}
           </ConfirmButton>
         )}
         {(sns_id === user_id || role === "admin") && (
-          <DeleteButton onClick={handleDelete}>질문삭제</DeleteButton>
+          <DeleteButton onClick={handleDelete}>
+            {t("questions.deleteQuestion")}
+          </DeleteButton>
         )}
       </Wrap>
     </Div>

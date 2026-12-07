@@ -1,4 +1,5 @@
 import PageHeader from "@/components/common/PageHeader";
+import { useTranslation } from "react-i18next";
 import React, { useEffect } from "react";
 import styled from "styled-components";
 import ImgSlice from "./About&Office/ImgSlice";
@@ -18,6 +19,7 @@ const Div = styled.div`
 `;
 
 export default function Office() {
+  const { t } = useTranslation();
   const { isModalOpen, setIsModalOpen, loadingUI } = UseModalStore();
   const { setImagePreview, imgList, setIndex, setImgList, setImgLength } =
     ImgPreviewStore();
@@ -48,11 +50,14 @@ export default function Office() {
   return (
     <Div>
       <SeoHead
-        title="타슈켄트 사무소 안내 | 드림유학원"
-        description="우즈베키스탄 타슈켄트 현지 사무소 안내. 드림유학원이 우즈벡 의대 유학생의 현지 정착과 생활을 지원합니다."
+        title={t("seo.office.title")}
+        description={t("seo.office.description")}
         path="/office"
       />
-      <PageHeader title={"타슈켄트 사무소"} root={"타슈켄트 사무소"} />
+      <PageHeader
+        title={t("about.officePageTitle")}
+        root={t("about.officePageTitle")}
+      />
       <ImgSlice />
       {editSection ? <ViewBox /> : <WriteBox />}
       {isModalOpen && <EditModal />}

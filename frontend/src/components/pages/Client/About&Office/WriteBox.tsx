@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import TabSwitch from "./TabSwitch";
 import Wysiwyg from "./Wysiwyg";
@@ -24,6 +25,7 @@ const ButtonWrap = styled.div`
 `;
 
 export default function WriteBox() {
+  const { t } = useTranslation();
   const { showAlert } = useAlertStore();
   const [selectTab, setSelectTab] = useState(true);
   const {
@@ -57,15 +59,15 @@ export default function WriteBox() {
     }
 
     setAboutTextData(res.result.content);
-    showAlert("수정이 완료되었습니다.");
+    showAlert(t("common.editDone"));
   };
   return (
     <WriteSection>
       <TabSwitch
         selectTab={selectTab}
         setSelectTab={setSelectTab}
-        Title1="작성하기"
-        Title2="미리보기"
+        Title1={t("contentEdit.write")}
+        Title2={t("contentEdit.preview")}
       />
       {selectTab ? (
         <Wysiwyg content={content} setContent={setContent} />
@@ -77,13 +79,13 @@ export default function WriteBox() {
       )}
       <ButtonWrap>
         <Button
-          name="취소"
+          name={t("common.cancel")}
           Bgcolor="grey"
           TitleColor="black"
           onClick={CancleHandler}
         />
         <Button
-          name="등록"
+          name={t("common.register")}
           Bgcolor="green"
           TitleColor="white"
           onClick={submitHandler}

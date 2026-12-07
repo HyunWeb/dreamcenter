@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
+import { useTranslation } from "react-i18next";
 
 const SITE_URL = "https://uzbekdream.co.kr";
-const SITE_NAME = "드림유학원";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 interface SeoHeadProps {
@@ -25,6 +25,7 @@ export default function SeoHead({
   noindex = false,
   ogImage = DEFAULT_OG_IMAGE,
 }: SeoHeadProps) {
+  const { t } = useTranslation();
   const url = `${SITE_URL}${path}`;
 
   return (
@@ -38,7 +39,7 @@ export default function SeoHead({
       <meta property="og:url" content={url} />
       <meta property="og:image" content={ogImage} />
       <meta property="og:type" content="website" />
-      <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:site_name" content={t("site.name")} />
 
       {noindex && <meta name="robots" content="noindex, nofollow" />}
     </Helmet>

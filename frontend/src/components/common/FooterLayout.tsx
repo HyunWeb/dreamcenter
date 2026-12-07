@@ -1,4 +1,5 @@
 import { GetFooter } from "@/api/postApi";
+import { useTranslation } from "react-i18next";
 import { FooterStore, useUserStore } from "@/store/userStore";
 import React, { useEffect } from "react";
 import styled from "styled-components";
@@ -53,6 +54,7 @@ const EditButton = styled.button`
 `;
 
 export default function FooterLayout() {
+  const { t } = useTranslation();
   const { role } = useUserStore();
   const {
     isModalOpen,
@@ -69,14 +71,8 @@ export default function FooterLayout() {
         setViewTitle(res.result.title);
         setViewDescription(res.result.description);
       } else {
-        setViewTitle("UZBEKISTAN MEDICAL SCHOOLS");
-        setViewDescription(`
-              드림 유학원 | 우즈베키스탄 유학 전문 상담 기관
-              대표자: 홍길동 | 사업자등록번호: 405-04-98518
-              주소: 대구 광역시 수성구 화랑로8길 11-13 성화빌딩 2층
-              연락처: 010-1234-5678 | 이메일: uzbekdoctordream@gmail.com
-              운영시간: 평일 10:00 - 18:00 (주말/공휴일 휴무)
-              `);
+        setViewTitle(t("footer.defaultTitle"));
+        setViewDescription(t("footer.defaultDescription"));
       }
     };
     fetchData();

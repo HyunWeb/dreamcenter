@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { ReactSortable } from "react-sortablejs";
 import PreviewImgList from "./PreviewImgList";
@@ -97,12 +98,13 @@ export default function LoadImgSection({
   existingImages,
   setExistingImages,
 }: LoadImgSectionProps) {
+  const { t } = useTranslation();
   const [prevImg, setPrevImg] = useState("");
   return (
     <Section>
       <PreviewImg className="PreviewImg">
         {prevImg ? (
-          <img src={prevImg} alt="미리보기 사진" />
+          <img src={prevImg} alt={t("contentEdit.previewAlt")} />
         ) : (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -137,7 +139,7 @@ export default function LoadImgSection({
         </ReactSortable>
       ) : (
         <div className="ImgdummyText">
-          <span>이미지가 없습니다.</span>
+          <span>{t("common.noImage")}</span>
         </div>
       )}
     </Section>

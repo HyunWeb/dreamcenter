@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import UploadFile from "./UploadFile";
 import ImgListItem from "./ImgListItem";
@@ -83,6 +84,7 @@ export default function SaveImgSection({
   files,
   setFiles,
 }: SaveImgSectionProps) {
+  const { t } = useTranslation();
   return (
     <Section>
       <UploadFile files={files} setFiles={setFiles} />
@@ -106,7 +108,7 @@ export default function SaveImgSection({
           </ReactSortable>
         ) : (
           <div>
-            <span>파일을 선택해주세요.</span>
+            <span>{t("common.selectFileDot")}</span>
           </div>
         )}
       </ImgList>

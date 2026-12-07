@@ -1,4 +1,5 @@
 import { ReservationInputStore } from "@/store/userStore";
+import { useTranslation } from "react-i18next";
 import React, { useEffect } from "react";
 import DatePicker from "react-datepicker";
 import styled from "styled-components";
@@ -20,6 +21,7 @@ const StyledSelect = styled.select`
 `;
 
 export default function DateInputGroup() {
+  const { t } = useTranslation();
   const { selectedDate, setSelectedDate, setDate, time, setTime } =
     ReservationInputStore();
   // 자동 시간 생성기
@@ -65,7 +67,7 @@ export default function DateInputGroup() {
         onChange={handleTimeChange}
         required
       >
-        <option value="">시간 선택</option>
+        <option value="">{t("reservation.timeSelect")}</option>
         {TimeSlot.map((item, index) => {
           return (
             <option value={item} key={index}>

@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import PageHeader from "@/components/common/PageHeader";
@@ -81,6 +82,7 @@ const CTA = styled(Link)`
 `;
 
 export default function SchoolsPage() {
+  const { t } = useTranslation();
   const { role } = useUserStore();
   const { data, setData, setDraft, isModalOpen, setIsModalOpen } =
     SchoolsStore();
@@ -103,16 +105,16 @@ export default function SchoolsPage() {
   return (
     <Div>
       <SeoHead
-        title="우즈베키스탄 의과대학 안내(타슈켄트·사마르칸트·부하라) | 드림유학원"
-        description="우즈베키스탄 의대 유학, 타슈켄트의대·사마르칸트의대·부하라의대를 드림유학원이 안내합니다. 한국 보건복지부 인정 의과대학 정보와 신입학·편입학 절차를 확인하세요."
+        title={t("seo.schools.title")}
+        description={t("seo.schools.description")}
         path="/schools"
       />
-      <PageHeader title="대학안내" root="대학안내" />
+      <PageHeader title={t("schools.pageTitle")} root={t("schools.pageTitle")} />
 
       {role === "admin" && (
         <EditButtonWrap>
           <Button
-            name="문구 수정"
+            name={t("common.editText")}
             Bgcolor="green"
             TitleColor="white"
             onClick={handleEditOpen}
@@ -123,21 +125,21 @@ export default function SchoolsPage() {
       <Intro>{data.intro}</Intro>
 
       <SchoolSection>
-        <h2>타슈켄트</h2>
+        <h2>{t("schools.tashkent")}</h2>
         <p>{data.tashkent_body}</p>
       </SchoolSection>
 
       <SchoolSection>
-        <h2>사마르칸트</h2>
+        <h2>{t("schools.samarkand")}</h2>
         <p>{data.samarkand_body}</p>
       </SchoolSection>
 
       <SchoolSection>
-        <h2>부하라</h2>
+        <h2>{t("schools.bukhara")}</h2>
         <p>{data.andijan_body}</p>
       </SchoolSection>
 
-      <CTA to="/reservation">무료 입학 상담 예약하기</CTA>
+      <CTA to="/reservation">{t("schools.cta")}</CTA>
 
       {isModalOpen && <SchoolsEditModal />}
     </Div>
