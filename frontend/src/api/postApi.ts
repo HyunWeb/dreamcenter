@@ -85,12 +85,18 @@ export const postUpload = async (formData: FormData) => {
   }
 };
 
+// 실패하면 { message: [], error }를 돌려준다. (화면이 빈 목록으로 그려지게)
 export const getNews = async () => {
   try {
     const response = await API.get(`/api/rss`);
     return response.data;
-  } catch (err) {
+  } catch (err: any) {
     console.error("뉴스 받아오기 실패", err);
+    return {
+      message: [],
+      error:
+        err?.response?.data?.error || "블로그 소식을 불러오지 못했습니다.",
+    };
   }
 };
 

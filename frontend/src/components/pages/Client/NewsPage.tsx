@@ -59,18 +59,20 @@ export default function NewsPage() {
   const [newsList, setNewsList] = useState<NewsDataProps[]>([]);
   const { role } = useUserStore();
 
+  // 성공하면 true
   const fetchNews = async () => {
     const res = await getNews();
-    setNewsList(res.message.slice(0, 9));
+    setNewsList((res?.message ?? []).slice(0, 9));
+    return !res?.error;
   };
 
   useEffect(() => {
     fetchNews();
   }, []);
 
-  const handleSyncClick = () => {
-    fetchNews(); // 동일 함수 재사용
-    showAlert(t("news.syncDone"));
+  const handleSyncClick = async () => {
+    const ok = await fetchNews(); // 동일 함수 재사용
+    showAlert(ok ? t("news.syncDone") : t("news.syncFailed"));
   };
 
   return (

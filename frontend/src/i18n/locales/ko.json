@@ -183,7 +183,8 @@
     "pageTitle": "소식",
     "syncDone": "블로그 동기화가 완료되었습니다.",
     "syncButton": "블로그 동기화",
-    "source": "네이버 블로그"
+    "source": "네이버 블로그",
+    "syncFailed": "블로그 소식을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."
   },
   "gallery": {
     "pageTitle": "갤러리",

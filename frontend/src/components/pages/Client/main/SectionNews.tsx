@@ -159,7 +159,7 @@ export default function SectionNews() {
   useEffect(() => {
     const fetchNews = async () => {
       const res = await getNews();
-      setNewsList(res.message.slice(0, 4));
+      setNewsList((res?.message ?? []).slice(0, 4));
     };
     fetchNews();
   }, []);
