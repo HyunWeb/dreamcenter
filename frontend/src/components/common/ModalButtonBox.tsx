@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import Button from "./Button";
 import { ControlModalStore } from "@/store/userStore";
@@ -24,6 +25,7 @@ type ButtonProps = {
 };
 
 export default function ModalButtonBox({ onSubmit }: ButtonProps) {
+  const { t } = useTranslation();
   const { setViewModal } = ControlModalStore();
   const handleHideModal = () => {
     setViewModal(false);
@@ -31,13 +33,13 @@ export default function ModalButtonBox({ onSubmit }: ButtonProps) {
   return (
     <ButtonBox>
       <StyleButton
-        name="취소"
+        name={t("common.cancel")}
         Bgcolor="grey"
         TitleColor="darkGrey"
         onClick={handleHideModal}
       />
       <StyleButton
-        name="입력"
+        name={t("common.submit")}
         Bgcolor="green"
         TitleColor="white"
         onClick={onSubmit}

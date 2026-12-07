@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 
 interface NewsDataProps {
@@ -62,10 +63,11 @@ export default function NewsCard({
   img,
   link,
 }: NewsDataProps) {
+  const { t } = useTranslation();
   return (
     <LinkBlock href={link} $imageUrl={img} target="_blank">
       <article>
-        <Source>네이버 블로그</Source>
+        <Source>{t("news.source")}</Source>
         <h3 className="middle-title">{title}</h3>
         <Date className="description">{date}</Date>
         <p className="paragraph">{description}</p>

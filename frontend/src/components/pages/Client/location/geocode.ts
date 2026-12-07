@@ -1,9 +1,10 @@
 import { GetGeocode } from "@/api/postApi";
+import i18n from "@/i18n";
 
 export const geocode = async (address: string) => {
   const res = await GetGeocode(address);
   const { addresses } = res;
-  if (!addresses.length) throw new Error("주소를 찾을 수 없습니다.");
+  if (!addresses.length) throw new Error(i18n.t("location.addressNotFound"));
 
   return {
     latitude: Number(addresses[0].y),

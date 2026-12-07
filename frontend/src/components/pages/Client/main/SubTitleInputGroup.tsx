@@ -1,4 +1,5 @@
 import { MainStore } from "@/store/userStore";
+import { useTranslation } from "react-i18next";
 import React from "react";
 import styled from "styled-components";
 
@@ -15,6 +16,7 @@ const SingleInput = styled.input`
 `;
 
 export default function SubTitleInputGroup() {
+  const { t } = useTranslation();
   const { title2, setTitle2 } = MainStore();
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setTitle2(e.target.value);
@@ -25,7 +27,7 @@ export default function SubTitleInputGroup() {
         type="text"
         id="title"
         name="title"
-        placeholder="서브 타이틀을 입력해주세요"
+        placeholder={t("main.subTitlePlaceholder")}
         required
         value={title2}
         onChange={handleChange}

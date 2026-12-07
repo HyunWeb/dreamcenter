@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import FormRow from "../Reservation/InputGroup/FormRow";
 import TitleInputGroup from "./TitleInputGroup";
@@ -72,6 +73,7 @@ const Span = styled.span`
   }
 `;
 export default function AboutModal() {
+  const { t } = useTranslation();
   const { message, setMessage, setMainAbout, MainAbout, setTitle1, setTitle2 } =
     MainStore();
   useEffect(() => {
@@ -89,11 +91,11 @@ export default function AboutModal() {
 
   return (
     <Div>
-      <h2 className="Section-title">타이틀 수정</h2>
+      <h2 className="Section-title">{t("main.heroEditTitle")}</h2>
       <Section>
         <FormRow
           htmlFor="title1"
-          label="타이틀1"
+          label={t("main.title1Label")}
           required={true}
           NeedWrapper={false}
         >
@@ -101,7 +103,7 @@ export default function AboutModal() {
         </FormRow>
         <FormRow
           htmlFor="title2"
-          label="타이틀2"
+          label={t("main.title2Label")}
           required={true}
           NeedWrapper={false}
         >
@@ -110,7 +112,7 @@ export default function AboutModal() {
 
         <FormRow
           htmlFor="Description"
-          label="설명"
+          label={t("main.descriptionLabel")}
           required={true}
           NeedWrapper={false}
         >
@@ -121,18 +123,18 @@ export default function AboutModal() {
             }
             name="Description"
             id="Description"
-            placeholder="내용을 입력해 주세요"
+            placeholder={t("main.contentPlaceholder")}
           />
         </FormRow>
         <FormRow
           htmlFor="photoUpload"
-          label="사진첨부"
+          label={t("main.photoLabel")}
           required={false}
           NeedWrapper={false}
         >
           <MainImgInput />
         </FormRow>
-        <Span>※ 이미지 미첨부 시 이전 이미지가 적용됩니다.</Span>
+        <Span>{t("main.keepImageNote")}</Span>
         <MainModalButtonBox />
       </Section>
     </Div>

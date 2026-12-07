@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import PageHeader from "@/components/common/PageHeader";
@@ -122,6 +123,7 @@ const CTA = styled(Link)`
 `;
 
 export default function TransferPage() {
+  const { t } = useTranslation();
   const { role } = useUserStore();
   const { data, setData, setDraft, isModalOpen, setIsModalOpen } =
     TransferStore();
@@ -149,16 +151,16 @@ export default function TransferPage() {
   return (
     <Div>
       <SeoHead
-        title="우즈베키스탄 의대편입 안내 | 드림유학원"
-        description="국내외 4년제 대학 졸업(예정)자를 위한 우즈베키스탄 의대편입 안내. 타슈켄트·사마르칸트·안디잔의대 편입 자격과 절차를 드림유학원에서 확인하세요."
+        title={t("seo.transfer.title")}
+        description={t("seo.transfer.description")}
         path="/transfer"
       />
-      <PageHeader title="편입안내" root="편입안내" />
+      <PageHeader title={t("transfer.pageTitle")} root={t("transfer.pageTitle")} />
 
       {role === "admin" && (
         <EditButtonWrap>
           <Button
-            name="문구 수정"
+            name={t("common.editText")}
             Bgcolor="green"
             TitleColor="white"
             onClick={handleEditOpen}
@@ -169,10 +171,10 @@ export default function TransferPage() {
       <Intro>{data.intro}</Intro>
 
       <Content>
-        <h2>의대편입 대상 및 대학</h2>
+        <h2>{t("transfer.targetTitle")}</h2>
         <p>{data.eligibility_body}</p>
 
-        <h2>편입 절차</h2>
+        <h2>{t("transfer.processTitle")}</h2>
         <ol>
           {steps.map((step, index) => (
             <li key={index}>{step}</li>
@@ -183,13 +185,13 @@ export default function TransferPage() {
 
       {(data.mou_notice_body || data.contact_note) && (
         <NoticeBox>
-          <strong>공식 MOU 체결 유학원을 확인하세요</strong>
+          <strong>{t("transfer.mouTitle")}</strong>
           {data.mou_notice_body && <p>{data.mou_notice_body}</p>}
           {data.contact_note && <p>{data.contact_note}</p>}
         </NoticeBox>
       )}
 
-      <CTA to="/reservation">편입 상담 예약하기</CTA>
+      <CTA to="/reservation">{t("transfer.cta")}</CTA>
 
       {isModalOpen && <TransferEditModal />}
     </Div>

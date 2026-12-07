@@ -716,7 +716,7 @@ exports.PostReservationDelete = async (req, res) => {
     }
 
     await ReservationSubmit.destroy({ where: { id: IdArr } });
-    res.status(200).json({ message: "삭제 성공" });
+    res.status(200).json({ success: true, message: "삭제 성공" });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "내 신청내역 삭제하기 실패(서버)" });

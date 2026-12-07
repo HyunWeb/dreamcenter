@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 
 import PrivateLock from "./PrivateLock";
@@ -126,15 +127,11 @@ const StyleButton = styled(Button)`
   border-radius: 8px;
 `;
 
-const LARGE_TITLES: Record<string, string> = {
-  privacy: "개인정보 수집·이용 안내",
-  MyReservation: "나의 예약 내역",
-};
-
 type Props = {
   type: string;
 };
 export default function ModalUI({ type }: Props) {
+  const { t } = useTranslation();
   const { setViewModal } = ControlModalStore();
   const handleClose = () => setViewModal(false);
 
@@ -152,7 +149,13 @@ export default function ModalUI({ type }: Props) {
     };
   }, []);
 
-  const largeTitle = LARGE_TITLES[type];
+  // 큰 모달(제목·확인 버튼 있는 형태)로 띄울 종류와 제목
+  const largeTitle =
+    type === "privacy"
+      ? t("modal.privacyTitle")
+      : type === "MyReservation"
+      ? t("modal.myReservationTitle")
+      : undefined;
 
   return (
     <>
@@ -161,7 +164,7 @@ export default function ModalUI({ type }: Props) {
         <LargePanel role="dialog" aria-modal="true" aria-label={largeTitle}>
           <Header>
             <h2>{largeTitle}</h2>
-            <CloseButton type="button" aria-label="닫기" onClick={handleClose}>
+            <CloseButton type="button" aria-label={t("common.close")} onClick={handleClose}>
               ×
             </CloseButton>
           </Header>
@@ -171,7 +174,7 @@ export default function ModalUI({ type }: Props) {
           </Body>
           <Footer>
             <StyleButton
-              name="확인"
+              name={t("common.confirm")}
               Bgcolor="green"
               TitleColor="white"
               onClick={handleClose}

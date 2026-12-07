@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import CustomLink from "../../../common/CustomLink";
 import styled from "styled-components";
 import { getNews } from "@/api/postApi";
@@ -151,6 +152,7 @@ const Header = styled.div`
 `;
 
 export default function SectionNews() {
+  const { t } = useTranslation();
   const [newsList, setNewsList] = useState<NewsDataProps[]>([]);
   const [preview, setPreview] = useState<NewsItem>();
 
@@ -169,7 +171,7 @@ export default function SectionNews() {
   return (
     <Section>
       <Header>
-        <h2 className="Section-title">한눈에 보는 드림센터 소식</h2>
+        <h2 className="Section-title">{t("main.newsTitle")}</h2>
         <CustomLink to={"news"} />
       </Header>
       <article>
@@ -207,7 +209,7 @@ export default function SectionNews() {
           <p>{preview?.description}</p>
           {preview && (
             <LinkBlog href={preview?.link} target="_blank">
-              블로그 바로가기
+              {t("main.goToBlog")}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="16"

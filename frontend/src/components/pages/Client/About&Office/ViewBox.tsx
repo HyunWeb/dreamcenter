@@ -1,4 +1,5 @@
 import { useUserStore, WriteAboutStore } from "@/store/userStore";
+import { useTranslation } from "react-i18next";
 import Button from "../../../common/Button";
 import React, { useEffect } from "react";
 import styled from "styled-components";
@@ -33,6 +34,7 @@ const DefaultText = styled.p`
 `;
 
 export default function ViewBox() {
+  const { t } = useTranslation();
   const { setEditSection, setContent, aboutTextData, setAboutTextData } =
     WriteAboutStore();
   const { role } = useUserStore();
@@ -59,14 +61,14 @@ export default function ViewBox() {
     <ViewSection>
       {role === "admin" && (
         <EditButton
-          name="내용 수정"
+          name={t("contentEdit.editContent")}
           Bgcolor="green"
           TitleColor="white"
           onClick={OpenHandler}
         />
       )}
       {aboutTextData === "" ? (
-        <DefaultText>내용을 입력해주세요</DefaultText>
+        <DefaultText>{t("common.enterContent")}</DefaultText>
       ) : (
         <div
           className="editor-preview"

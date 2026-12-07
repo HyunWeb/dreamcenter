@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { ControlModalStore, useAlertStore } from "@/store/userStore";
 import { PostMatchPassword } from "@/api/postApi";
@@ -86,6 +87,7 @@ const InputWrap = styled.div`
 `;
 
 export default function PrivateLock() {
+  const { t } = useTranslation();
   const { showAlert } = useAlertStore();
   const [password, setPassword] = useState(["", "", "", ""]);
   const inputsRef = useRef<(HTMLInputElement | null)[]>([]);
@@ -115,7 +117,7 @@ export default function PrivateLock() {
         state: { question: res.question, answer: res.answer },
       });
     } else {
-      showAlert(res?.message || "비밀번호가 일치하지 않습니다.");
+      showAlert(res?.message || t("privateLock.wrongPassword"));
       setPassword(["", "", "", ""]);
     }
   };
@@ -148,9 +150,10 @@ export default function PrivateLock() {
           />
         </svg>
       </div>
-      <h1>비공개 질문입니다.</h1>
+      <h1>{t("privateLock.title")}</h1>
       <p>
-        질문 내용을 확인하려면 <span>비밀번호를 입력 해주세요.</span>
+        {t("privateLock.descPrefix")}
+        <span>{t("privateLock.descStrong")}</span>
       </p>
       <InputWrap>
         {password.map((num, i) => {

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import CustomLink from "../../../common/CustomLink";
 import { ImgPreviewStore, UseModalStore } from "@/store/userStore";
@@ -64,6 +65,7 @@ const Ul = styled.ul`
 `;
 
 export default function SectionOffice() {
+  const { t } = useTranslation();
   const { imgList } = ImgPreviewStore();
   const [OfficeImg, setOfficeImg] = useState<ImageItem[]>();
   const { setImageModal, setImageSrc } = UseModalStore();
@@ -84,10 +86,11 @@ export default function SectionOffice() {
   return (
     <Section>
       <div className="MainOfficeTitle">
-        <h2 className="Section-title">타슈켄트 사무소</h2>
+        <h2 className="Section-title">{t("main.officeTitle")}</h2>
         <p className="Section-description">
-          우즈베키스탄 현지에서 직접 관리하며,
-          <br /> 학생 여러분의 유학 생활을 든든하게 돕겠습니다.
+          {t("main.officeDescLine1")}
+          <br />
+          {t("main.officeDescLine2")}
         </p>
         <CustomLink to={"office"} />
       </div>
@@ -98,7 +101,7 @@ export default function SectionOffice() {
               <li key={index} onClick={() => handleOverlay(item.image_url)}>
                 <img
                   src={item.image_url}
-                  alt="타슈켄트 사무소 사진"
+                  alt={t("main.officePhotoAlt")}
                   loading="lazy"
                 />
               </li>

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { getNews } from "../../../api/postApi";
 
 import styled from "styled-components";
@@ -53,6 +54,7 @@ const Section = styled.section`
   }
 `;
 export default function NewsPage() {
+  const { t } = useTranslation();
   const { showAlert } = useAlertStore();
   const [newsList, setNewsList] = useState<NewsDataProps[]>([]);
   const { role } = useUserStore();
@@ -68,20 +70,20 @@ export default function NewsPage() {
 
   const handleSyncClick = () => {
     fetchNews(); // 동일 함수 재사용
-    showAlert("블로그 동기화가 완료되었습니다.");
+    showAlert(t("news.syncDone"));
   };
 
   return (
     <Div>
       <SeoHead
-        title="유학 소식 | 드림유학원"
-        description="우즈베키스탄 의대 유학 관련 최신 소식과 입시 정보를 드림유학원이 전해드립니다."
+        title={t("seo.news.title")}
+        description={t("seo.news.description")}
         path="/news"
       />
-      <PageHeader title={"소식"} root={"소식"} />
+      <PageHeader title={t("news.pageTitle")} root={t("news.pageTitle")} />
 
       {role === "admin" && (
-        <button onClick={handleSyncClick}>블로그 동기화</button>
+        <button onClick={handleSyncClick}>{t("news.syncButton")}</button>
       )}
       <Section>
         {newsList &&

@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import Button from "@/components/common/Button";
 import FormRow from "@/components/pages/Client/Reservation/InputGroup/FormRow";
@@ -60,6 +61,7 @@ const ButtonBox = styled.div`
 `;
 
 export default function SchoolsEditModal() {
+  const { t } = useTranslation();
   const { draft, setDraftField, setData, setIsModalOpen } = SchoolsStore();
   const { showAlert } = useAlertStore();
 
@@ -69,28 +71,28 @@ export default function SchoolsEditModal() {
     const res = await PostSchoolsContent(draft);
     if (res) {
       setData(draft);
-      showAlert("수정이 완료되었습니다.");
+      showAlert(t("common.editDone"));
       setIsModalOpen(false);
     } else {
-      showAlert("저장에 실패했습니다.");
+      showAlert(t("common.saveFailed"));
     }
   };
 
   return (
     <Div>
-      <h2 className="Section-title">대학안내 문구 수정</h2>
+      <h2 className="Section-title">{t("schools.editTitle")}</h2>
 
-      <FormRow htmlFor="intro" label="상단 소개" required NeedWrapper={false}>
+      <FormRow htmlFor="intro" label={t("schools.introLabel")} required NeedWrapper={false}>
         <Textarea
           value={draft.intro}
           onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setDraftField("intro", e.target.value)}
         />
       </FormRow>
-      <Hint>💡 검색노출 유지 권장 키워드: 우즈베키스탄 의대, 우즈벡의대, 해외의대</Hint>
+      <Hint>{t("schools.hintIntro")}</Hint>
 
       <FormRow
         htmlFor="tashkent_body"
-        label="타슈켄트"
+        label={t("schools.tashkent")}
         required
         NeedWrapper={false}
       >
@@ -99,11 +101,11 @@ export default function SchoolsEditModal() {
           onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setDraftField("tashkent_body", e.target.value)}
         />
       </FormRow>
-      <Hint>💡 검색노출 유지 권장 키워드: 타슈켄트의대</Hint>
+      <Hint>{t("schools.hintTashkent")}</Hint>
 
       <FormRow
         htmlFor="samarkand_body"
-        label="사마르칸트"
+        label={t("schools.samarkand")}
         required
         NeedWrapper={false}
       >
@@ -112,11 +114,11 @@ export default function SchoolsEditModal() {
           onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setDraftField("samarkand_body", e.target.value)}
         />
       </FormRow>
-      <Hint>💡 검색노출 유지 권장 키워드: 사마르칸트의대</Hint>
+      <Hint>{t("schools.hintSamarkand")}</Hint>
 
       <FormRow
         htmlFor="andijan_body"
-        label="부하라"
+        label={t("schools.bukhara")}
         required
         NeedWrapper={false}
       >
@@ -125,17 +127,17 @@ export default function SchoolsEditModal() {
           onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setDraftField("andijan_body", e.target.value)}
         />
       </FormRow>
-      <Hint>💡 검색노출 유지 권장 키워드: 부하라의대</Hint>
+      <Hint>{t("schools.hintBukhara")}</Hint>
 
       <ButtonBox>
         <Button
-          name="취소"
+          name={t("common.cancel")}
           Bgcolor="grey"
           TitleColor="darkGrey"
           onClick={handleCancel}
         />
         <Button
-          name="저장"
+          name={t("common.save")}
           Bgcolor="green"
           TitleColor="white"
           onClick={handleSubmit}

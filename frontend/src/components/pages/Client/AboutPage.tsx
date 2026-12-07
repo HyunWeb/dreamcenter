@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import PageHeader from "../../common/PageHeader";
 import styled from "styled-components";
 
@@ -27,6 +28,7 @@ const Div = styled.div`
 `;
 
 export default function AboutPage() {
+  const { t } = useTranslation();
   const { setImagePreview, imgList, setIndex, setImgList, setImgLength } =
     ImgPreviewStore();
   const { editSection, setEditSection } = WriteAboutStore();
@@ -57,11 +59,11 @@ export default function AboutPage() {
   return (
     <Div>
       <SeoHead
-        title="유학원 소개 | 드림유학원"
-        description="우즈베키스탄 의대 유학 전문 드림유학원을 소개합니다. 해외의대 중에서도 우즈벡의대 유학 수속 경험과 노하우를 확인하세요."
+        title={t("seo.about.title")}
+        description={t("seo.about.description")}
         path="/about"
       />
-      <PageHeader title={"드림유학원"} root={"드림유학원"} />
+      <PageHeader title={t("about.pageTitle")} root={t("about.pageTitle")} />
       <ImgSlice />
       {editSection ? <ViewBox /> : <WriteBox />}
       {isModalOpen && <EditModal />}

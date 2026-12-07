@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 
 import { FooterStore, MapStore } from "@/store/userStore";
@@ -83,6 +84,7 @@ const SingleInput = styled.input`
 `;
 
 export default function FooterModal() {
+  const { t } = useTranslation();
   const { description, setDescription, footerTitle, setFooterTitle } =
     FooterStore();
   const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -96,14 +98,8 @@ export default function FooterModal() {
         setFooterTitle(res.result.title);
         setDescription(res.result.description);
       } else {
-        setFooterTitle("UZBEKISTAN MEDICAL SCHOOLS");
-        setDescription(`
-          드림 유학원 | 우즈베키스탄 유학 전문 상담 기관
-          대표자: 홍길동 | 사업자등록번호: 405-04-98518
-          주소: 대구 광역시 수성구 화랑로8길 11-13 성화빌딩 2층
-          연락처: 010-1234-5678 | 이메일: uzbekdoctordream@gmail.com
-          운영시간: 평일 10:00 - 18:00 (주말/공휴일 휴무)
-          `);
+        setFooterTitle(t("footer.defaultTitle"));
+        setDescription(t("footer.defaultDescription"));
       }
     };
     fetchData();
@@ -111,11 +107,11 @@ export default function FooterModal() {
 
   return (
     <Div>
-      <h2 className="Section-title">정보 수정</h2>
+      <h2 className="Section-title">{t("footer.editTitle")}</h2>
       <Section>
         <FormRow
           htmlFor="title"
-          label="타이틀"
+          label={t("footer.titleLabel")}
           required={true}
           NeedWrapper={false}
         >
@@ -123,7 +119,7 @@ export default function FooterModal() {
             type="text"
             id="title"
             name="title"
-            placeholder="페이지 타이틀을 입력해주세요"
+            placeholder={t("footer.titlePlaceholder")}
             required
             value={footerTitle}
             onChange={handleTitleChange}
@@ -131,7 +127,7 @@ export default function FooterModal() {
         </FormRow>
         <FormRow
           htmlFor="description"
-          label="상세 설명"
+          label={t("footer.descriptionLabel")}
           required={true}
           NeedWrapper={false}
         >
@@ -142,7 +138,7 @@ export default function FooterModal() {
             }
             name="description"
             id="description"
-            placeholder="상세 정보를 입력해주세요"
+            placeholder={t("footer.descriptionPlaceholder")}
           />
         </FormRow>
       </Section>

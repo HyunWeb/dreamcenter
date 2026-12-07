@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import styled from "styled-components";
 import CustomLink from "../../../common/CustomLink";
@@ -87,6 +88,7 @@ const Li = styled.li`
   }
 `;
 export default function SectionGallery() {
+  const { t } = useTranslation();
   const [images, setImages] = useState<GallerySlide[]>();
   const [form, setForm] = useState<GallerySlide[]>([]);
   const {
@@ -116,7 +118,7 @@ export default function SectionGallery() {
     <Section>
       <Header>
         <div>
-          <h2 className="Section-title">드림유학원 갤러리</h2>
+          <h2 className="Section-title">{t("main.galleryTitle")}</h2>
           <CustomLink to={"gallery"} />
         </div>
       </Header>
@@ -125,7 +127,7 @@ export default function SectionGallery() {
           {images?.map((item, index) => {
             return (
               <Li onClick={() => handleOverlay(item.image_url)} key={index}>
-                <img src={item.image_url} alt="갤러리 이미지" />
+                <img src={item.image_url} alt={t("main.galleryImageAlt")} />
               </Li>
             );
           })}
