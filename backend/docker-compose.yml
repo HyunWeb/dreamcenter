@@ -5,11 +5,15 @@ services:
     image: mysql:8.0
     container_name: my-mysql
     restart: always
+    # DB 계정·비밀번호는 backend/.env에서 읽는다 (공개 레포에 비밀번호를 두지 않음).
+    # MySQL은 볼륨이 비어 있을 때(처음 만들 때)만 이 값으로 계정을 만든다.
+    # 이미 만들어진 DB의 비밀번호를 바꾸려면 MySQL에서 ALTER USER로 바꾸고 .env도 맞춰야 한다.
+    # 값이 없으면 배포가 시작 전에 멈추도록 :? 를 쓴다.
     environment:
-      MYSQL_ROOT_PASSWORD: root1234
-      MYSQL_DATABASE: study_agency
-      MYSQL_USER: devuser
-      MYSQL_PASSWORD: devpass
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?backend/.env에 MYSQL_ROOT_PASSWORD 필요}
+      MYSQL_DATABASE: ${DB_NAME:?backend/.env에 DB_NAME 필요}
+      MYSQL_USER: ${DB_USER:?backend/.env에 DB_USER 필요}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?backend/.env에 DB_PASSWORD 필요}
     volumes:
       - mysql-data:/var/lib/mysql
     networks:
