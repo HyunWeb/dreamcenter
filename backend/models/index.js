@@ -13,6 +13,7 @@ const sequelize = new Sequelize(
   {
     host: config.host,
     dialect: "mysql",
+    dialectOptions: config.dialectOptions, // TLS 접속 (config/config.js 참고)
     retry: {
       max: 10, // 최대 재시도 횟수
     },

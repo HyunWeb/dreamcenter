@@ -60,13 +60,26 @@ const findImage = (item, html) => {
 };
 
 // 기존 화면 형식 유지: 2026.11.25.14:05
+// 서버(컨테이너)는 UTC로 돌기 때문에 시간대를 지정해서 만든다.
+// 지정하지 않으면 9시간 이르게, 자정 무렵 글은 하루 전 날짜로 표시된다.
+const SITE_TIMEZONE = process.env.SITE_TIMEZONE || "Asia/Seoul";
 const formatDate = (raw) => {
   const d = new Date(raw);
   if (Number.isNaN(d.getTime())) return "";
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}.${pad(
-    d.getHours()
-  )}:${pad(d.getMinutes())}`;
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: SITE_TIMEZONE,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(d)
+      .map((p) => [p.type, p.value])
+  );
+  return `${parts.year}.${parts.month}.${parts.day}.${parts.hour}:${parts.minute}`;
 };
 
 const fromRssItem = (item) => {
